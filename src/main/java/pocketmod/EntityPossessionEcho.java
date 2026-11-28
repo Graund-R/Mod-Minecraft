@@ -18,6 +18,8 @@ public final class EntityPossessionEcho extends Entity {
     protected void readEntityFromNBT(NBTTagCompound n){}
     protected void writeEntityToNBT(NBTTagCompound n){}
     public boolean writeToNBTOptional(NBTTagCompound n){return false;}
+    public boolean isInRangeToRenderDist(double distance){return distance<96*96;}
+    public net.minecraft.util.math.AxisAlignedBB getRenderBoundingBox(){return getEntityBoundingBox().grow(8);}
     public boolean canBeCollidedWith(){return false;}
     public boolean canBePushed(){return false;}
 }
