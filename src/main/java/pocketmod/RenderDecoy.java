@@ -37,6 +37,7 @@ public class RenderDecoy extends RenderLivingBase<EntityDecoy> {
 
     @Override
     public void doRender(EntityDecoy e, double x, double y, double z, float yaw, float pt) {
+        if(NativeMorphClient.renderCarrierDecoy(e,x,y,z,yaw,pt))return;
         UUID id = e.getOwnerUuid();
         NetworkPlayerInfo info = infoOf(e);
         String type = info != null ? info.getSkinType() : (id != null ? DefaultPlayerSkin.getSkinType(id) : "default");

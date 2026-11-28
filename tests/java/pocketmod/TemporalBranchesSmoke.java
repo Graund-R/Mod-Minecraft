@@ -32,7 +32,7 @@ public final class TemporalBranchesSmoke {
     static class WorldFixture extends WorldServer {
         Map<BlockPos,IBlockState> blocks;
         Map<BlockPos,TileEntity> tiles;
-        WorldInfo info;MapStorage storage;Provider providerFixture;MinecraftServer server;long clock;
+        WorldInfo info;MapStorage storage;Provider providerFixture;MinecraftServer server;long clock;boolean rejectSpawn;
         WorldFixture(){super(null,null,null,0,null);}
         @Override public Chunk getChunkFromChunkCoords(int x,int z){return providerFixture.chunks.iterator().next();}
         @Override public Chunk getChunkFromBlockCoords(BlockPos pos){return getChunkFromChunkCoords(pos.getX()>>4,pos.getZ()>>4);}
@@ -52,7 +52,7 @@ public final class TemporalBranchesSmoke {
         @Override public IBlockState getBlockState(BlockPos p){return blocks.getOrDefault(p,Blocks.AIR.getDefaultState());}
         @Override public boolean setBlockState(BlockPos p,IBlockState state,int flags){blocks.put(p,state);return true;}
         @Override public TileEntity getTileEntity(BlockPos p){return tiles.get(p);}
-        @Override public boolean spawnEntity(Entity e){loadedEntityList.add(e);return true;}
+        @Override public boolean spawnEntity(Entity e){if(rejectSpawn)return false;loadedEntityList.add(e);return true;}
         @Override public void removeEntityDangerously(Entity e){loadedEntityList.remove(e);e.isDead=true;}
         @Override public Entity getEntityFromUuid(UUID id){for(Entity e:loadedEntityList)if(e.getUniqueID().equals(id))return e;return null;}
         @Override public java.util.Calendar getCurrentDate(){return new GregorianCalendar(2026,0,1);}

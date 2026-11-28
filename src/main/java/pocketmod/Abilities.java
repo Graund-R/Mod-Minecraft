@@ -148,9 +148,8 @@ public class Abilities {
         player.getEntityData().setBoolean(KEY_SLOW, false);
         player.getEntityData().setInteger(KEY_SILENT, 0);
         player.getEntityData().setInteger(KEY_BREAK, 0);
-        player.removePotionEffect(MobEffects.INVISIBILITY);
-        player.setInvisible(false);
-        EntityDecoy.removeDecoys(player);
+        if(!PossessionSystem.active(player)){player.removePotionEffect(MobEffects.INVISIBILITY);player.setInvisible(false);}
+        if(!PossessionSystem.active(player)||!Spector.isActive(player))EntityDecoy.removeDecoys(player);
     }
 
     public static boolean isInvisible(EntityPlayer player) {

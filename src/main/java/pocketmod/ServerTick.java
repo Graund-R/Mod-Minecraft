@@ -38,6 +38,7 @@ public class ServerTick {
         if (MorphIntegration.isMorphed(player)) {
             MorphIntegration.suppressAbilities(player);
             BodyEffects.suppressForMorph(player);
+            if(PossessionSystem.active(player))ActiveAbilities.tickPossession(player);
             Mana.tickCredit(player, delta);
             return;
         }

@@ -56,6 +56,12 @@ public final class ActiveAbilities {
         }
     }
 
+    public static void tickPossession(EntityPlayerMP p){
+        for(ActiveAbility a:ALL)if(a.id().equals("spector")||a.id().equals("thermal")||a.id().equals("ore_scanner")){
+            if(a.chargedByRegistry()&&a.isActive(p)&&!Mana.spendAbility(p,a.drainPerSec(p)/20.0)){a.onManaExhausted(p);continue;}a.tick(p);
+        }
+    }
+
     /** Суммарный расход маны в секунду по всем активным способностям (для магазина). */
     public static double totalDrainPerSec(EntityPlayer p) {
         double sum = 0.0;

@@ -194,7 +194,7 @@ public final class PocketDoorNetwork {
         state.setBoolean("decoyEnabled", Abilities.isDecoyEnabled(player));
         state.setBoolean("silenceEnabled", Abilities.isSilenceEnabled(player));
         state.setString("lastLoot", Loot.last(player));
-        state.setDouble("totalDrain", MorphIntegration.isMorphed(player) ? 0.0D
+        state.setDouble("totalDrain", MorphIntegration.isMorphed(player) && !PossessionSystem.active(player) ? 0.0D
                 : Abilities.totalDrainPerSec(player));
         double barScale = Math.max(1, PocketConfig.hudBarScale);
         for (AbilityType type : AbilityType.values()) {
@@ -323,6 +323,8 @@ public final class PocketDoorNetwork {
         MinecraftServer server = player.getServer();
         if (server == null) return;
 
+        if(PossessionSystem.active(player)&&(message.action==30||message.action==31||message.action==33))return;
+
         // Морф не блокирует магазин: покупка, настройка доступа, формы и тотемы остаются доступны.
         // Боевые/перемещающие способности (19-29) во время формы не выполняются.
         boolean shopAction = message.action >= BUY_PAIR && message.action <= REMOVE_TRUSTED
@@ -331,7 +333,8 @@ public final class PocketDoorNetwork {
                 || message.action >= 12 && message.action <= 18
                 || message.action >= 30 && message.action <= 35;
         if (MorphIntegration.isMorphed(player)
-                && message.action != REQUEST_STATE && !shopAction) {
+                && message.action != REQUEST_STATE && !shopAction
+                && !(PossessionSystem.active(player)&&(message.action==23||message.action==25))) {
             return;
         }
 

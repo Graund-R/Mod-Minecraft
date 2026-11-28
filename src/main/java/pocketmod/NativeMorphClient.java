@@ -35,7 +35,7 @@ public final class NativeMorphClient {
         if(m.kind.equals("catalog")){if(mc.player!=null&&mc.player.getUniqueID().equals(m.player))PlayerData.root(mc.player).setTag("native_morph",m.data.copy());return;}
         if(!m.kind.equals("body"))return;
         MODELS.remove(m.player);if(m.data.getString("key").isEmpty())BODIES.remove(m.player);else{NativeForm f=new NativeForm(m.data);BODIES.put(m.player,f);PREVIEWS.put(f.key(),f);}
-        EntityPlayer p=mc.world.getPlayerEntityByUUID(m.player);if(p!=null){p.getEntityData().setTag("pocket_native_body",m.data.copy());if(m.data.getString("key").isEmpty())NativeMorph.dimensions(p,.6f,1.8f,1.62f);}
+        EntityPlayer p=mc.world.getPlayerEntityByUUID(m.player);if(p!=null){PossessionSystem.refreshClientEquipment(p);p.getEntityData().setTag("pocket_native_body",m.data.copy());if(m.data.getString("key").isEmpty())NativeMorph.dimensions(p,.6f,1.8f,1.62f);}
     }
     private static void ensureWorld(Minecraft mc){if(world!=mc.world){BODIES.clear();MODELS.clear();PREVIEWS.clear();world=mc.world;}}
     static EntityLivingBase model(NativeForm f){return f==null?null:f.create(Minecraft.getMinecraft().world);}
@@ -47,6 +47,13 @@ public final class NativeMorphClient {
         if(action.isPressed())send(4,"");
         if(quick.isPressed())PocketDoorNetwork.quickMorph();
     }
+    static boolean renderCarrierDecoy(EntityDecoy e,double x,double y,double z,float yaw,float partial){
+        NativeForm form=BODIES.get(e.getOwnerUuid());if(!e.isBody()||form==null||!form.data.getBoolean("possessed"))return false;
+        EntityLivingBase body=MODELS.get(e.getUniqueID());if(body==null||body.world!=e.world){body=form.create(e.world);if(body==null)return false;MODELS.put(e.getUniqueID(),body);}
+        body.setPosition(e.posX,e.posY,e.posZ);body.ticksExisted=e.ticksExisted;body.rotationYaw=yaw;body.renderYawOffset=yaw;body.rotationYawHead=yaw;body.setInvisible(false);
+        NBTTagList items=form.data.getTagList("equipment",10);for(int i=0;i<items.tagCount();i++){NBTTagCompound item=items.getCompoundTagAt(i);int slot=item.getInteger("slot");if(slot>=0&&slot<EntityEquipmentSlot.values().length)body.setItemStackToSlot(EntityEquipmentSlot.values()[slot],new net.minecraft.item.ItemStack(item));}
+        try{Minecraft.getMinecraft().getRenderManager().renderEntity(body,x,y,z,yaw,partial,false);return true;}catch(RuntimeException ex){return false;}
+    }
     @SubscribeEvent public void render(RenderPlayerEvent.Pre e){EntityPlayer p=e.getEntityPlayer();NativeForm form=BODIES.get(p.getUniqueID());if(form==null||FAILED.contains(form.type()))return;
         EntityLivingBase body=MODELS.get(p.getUniqueID());if(body==null||body.world!=p.world){body=form.create(p.world);if(body==null)return;MODELS.put(p.getUniqueID(),body);}
         body.ticksExisted=p.ticksExisted;body.setPosition(p.posX,p.posY,p.posZ);body.prevPosX=p.prevPosX;body.prevPosY=p.prevPosY;body.prevPosZ=p.prevPosZ;
@@ -55,7 +62,10 @@ public final class NativeMorphClient {
         body.limbSwing=p.limbSwing;body.limbSwingAmount=p.limbSwingAmount;body.prevLimbSwingAmount=p.prevLimbSwingAmount;body.swingProgress=p.swingProgress;body.prevSwingProgress=p.prevSwingProgress;
         body.onGround=p.onGround;body.motionX=p.motionX;body.motionY=p.motionY;body.motionZ=p.motionZ;body.hurtTime=p.hurtTime;body.deathTime=p.deathTime;body.setSneaking(p.isSneaking());body.setSprinting(p.isSprinting());body.setInvisible(p.isInvisible());body.setGlowing(p.isGlowing());
         // Actual player equipment is rendered, never extracted from a captured mob.
-        for(EntityEquipmentSlot slot:EntityEquipmentSlot.values())body.setItemStackToSlot(slot,p.getItemStackFromSlot(slot));
+        if(form.data.getBoolean("possessed")){
+            NBTTagList equipment=form.data.getTagList("equipment",10);for(int i=0;i<equipment.tagCount();i++){NBTTagCompound item=equipment.getCompoundTagAt(i);int slot=item.getInteger("slot");if(slot>=0&&slot<EntityEquipmentSlot.values().length)body.setItemStackToSlot(EntityEquipmentSlot.values()[slot],new net.minecraft.item.ItemStack(item));}
+            if(!p.getHeldItemMainhand().isEmpty())body.setItemStackToSlot(EntityEquipmentSlot.MAINHAND,p.getHeldItemMainhand());if(!p.getHeldItemOffhand().isEmpty())body.setItemStackToSlot(EntityEquipmentSlot.OFFHAND,p.getHeldItemOffhand());
+        }else for(EntityEquipmentSlot slot:EntityEquipmentSlot.values())body.setItemStackToSlot(slot,p.getItemStackFromSlot(slot));
         if(body instanceof net.minecraft.entity.passive.EntityBat)((net.minecraft.entity.passive.EntityBat)body).setIsBatHanging(false);
         e.setCanceled(true);GlStateManager.pushMatrix();try{Minecraft.getMinecraft().getRenderManager().renderEntity(body,e.getX(),e.getY(),e.getZ(),p.rotationYaw,e.getPartialRenderTick(),false);}catch(RuntimeException ex){FAILED.add(form.type());e.setCanceled(false);org.apache.logging.log4j.LogManager.getLogger("PocketMorph").warn("Unsupported body renderer: "+form.type(),ex);}finally{GlStateManager.popMatrix();}
     }

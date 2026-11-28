@@ -22,7 +22,7 @@ public final class NativeMorph {
     public static NBTTagCompound state(EntityPlayer p){NBTTagCompound root=PlayerData.root(p);if(!root.hasKey(DATA,10))root.setTag(DATA,new NBTTagCompound());return root.getCompoundTag(DATA);}
     public static List<NativeForm> forms(EntityPlayer p){List<NativeForm> out=new ArrayList<>();if(p==null)return out;NBTTagList a=state(p).getTagList("forms",10);for(int i=0;i<a.tagCount();i++)out.add(new NativeForm(a.getCompoundTagAt(i)));return out;}
     public static NativeForm find(EntityPlayer p,String key){if(p==null||key==null||key.isEmpty())return null;NBTTagList a=state(p).getTagList("forms",10);for(int i=0;i<a.tagCount();i++){NBTTagCompound n=a.getCompoundTagAt(i);if(key.equals(n.getString("key")))return new NativeForm(n);}return null;}
-    public static NativeForm current(EntityPlayer p){if(p==null)return null;return find(p,state(p).getString("active"));}
+    public static NativeForm current(EntityPlayer p){if(p==null)return null;NativeForm borrowed=PossessionSystem.body(p);return borrowed!=null?borrowed:find(p,state(p).getString("active"));}
     /** Repeat kills update victory evidence, never duplicate a form. Deletion permits reacquisition. */
     public static boolean collect(EntityPlayer p,NativeForm form){
         if(form==null||!PocketConfig.morphEnabled||!AbilityStorage.isUnlocked(p,AbilityType.MORPHISM))return false;
@@ -52,7 +52,7 @@ public final class NativeMorph {
     private static AxisAlignedBB box(EntityPlayer p,float w,float h){return new AxisAlignedBB(p.posX-w/2,p.posY,p.posZ-w/2,p.posX+w/2,p.posY+h,p.posZ+w/2);}
     static void dimensions(EntityPlayer p,float w,float h,float eye){p.width=w;p.height=h;p.eyeHeight=eye;p.setEntityBoundingBox(box(p,w,h));}
     public static boolean transform(EntityPlayerMP p,String key){
-        if(p==null||!p.isEntityAlive()||!PocketConfig.morphEnabled||!AbilityStorage.isUnlocked(p,AbilityType.MORPHISM)||p.isRiding()||p.isSpectator()||TemporalSystem.busy(p)||PocketDimensionManager.isPocketDimension(p.dimension))return false;
+        if(p==null||PossessionSystem.active(p)||!p.isEntityAlive()||!PocketConfig.morphEnabled||!AbilityStorage.isUnlocked(p,AbilityType.MORPHISM)||p.isRiding()||p.isSpectator()||TemporalSystem.busy(p)||PocketDimensionManager.isPocketDimension(p.dimension))return false;
         NativeForm f=find(p,key);if(f==null||f.create(p.world)==null)return false;
         if(key.equals(state(p).getString("active"))){demorph(p);return true;}
         if(!fits(p,(float)f.stat("width",.6),(float)f.stat("height",1.8))){say(p,"space");return false;}
@@ -70,12 +70,25 @@ public final class NativeMorph {
         for(int i=0;i<ATTRS.length;i++){
             IAttributeInstance a=p.getEntityAttribute(ATTRS[i]);if(a==null)continue;
             if(a.getModifier(BODY)!=null)a.removeModifier(BODY);
-            if(f!=null){double target=f.data.getDouble(STATS[i]);if(!Double.isFinite(target))continue;target=Math.max(i==0?1:0,Math.min(i==0?2048:i==1?2:2048,target));a.applyModifier(new AttributeModifier(BODY,"Pocket native body",target-a.getAttributeValue(),0).setSaved(true));}
+            if(f!=null){double target=f.data.getDouble(STATS[i]);if(!Double.isFinite(target))continue;target=Math.max(i==0?1:0,Math.min(i==0?2048:i==1?2:2048,target));a.applyModifier(new AttributeModifier(BODY,"Pocket native body",bodyDelta(a,target),0).setSaved(true));}
         }
         p.setHealth(Math.max(0,Math.min(p.getMaxHealth(),ratio*p.getMaxHealth())));
     }
+    private static double bodyDelta(IAttributeInstance a,double target){
+        double add=0,scale1=0,scale2=1;for(AttributeModifier m:a.getModifiers()){if(m.getOperation()==0)add+=m.getAmount();else if(m.getOperation()==1)scale1+=m.getAmount();else if(m.getOperation()==2)scale2*=1+m.getAmount();}double scale=(1+scale1)*scale2;return Math.abs(scale)<1e-12?0:target/scale-a.getBaseValue()-add;
+    }
+    static void borrowedAttributes(EntityPlayer p,NativeForm f){modifiers(p,f);}
     private static void apply(EntityPlayer p,NativeForm f,boolean health){if(health)modifiers(p,f);dimensions(p,(float)f.stat("width",.6),(float)f.stat("height",1.8),(float)f.stat("eye",1.62));p.stepHeight=NativeMorphPowers.has(f,"step")?1:.6f;NativeMorphPowers.configure(p,f);}
+    static void borrow(EntityPlayerMP p,NativeForm form){
+        NBTTagCompound n=state(p);if(n.getString("active").isEmpty()&&!n.getBoolean("borrow_base"))saveHuman(p,n);
+        n.setBoolean("borrow_base",true);MorphIntegration.suppressAbilities(p);BodyEffects.suppressForMorph(p);apply(p,form,true);n.setLong("cooldown",PossessionSystem.state(p).getLong("cooldown"));n.setBoolean("applied",true);p.sendPlayerAbilities();
+    }
+    static void restoreBorrowed(EntityPlayerMP p,NBTTagCompound original){
+        NBTTagList forms=state(p).getTagList("forms",10);NBTTagCompound restored=original.copy();restored.setTag("forms",forms);PlayerData.root(p).setTag(DATA,restored);
+        NativeForm f=find(p,restored.getString("active"));if(f==null)clear(p);else {apply(p,f,true);restored.setBoolean("applied",true);}
+    }
     public static void demorph(EntityPlayerMP p){
+        if(p!=null&&PossessionSystem.active(p)){PossessionSystem.leave(p);return;}
         if(p==null||state(p).getString("active").isEmpty())return;
         // Never force a human-sized hitbox into a solid ceiling. The free return remains available.
         if(p.isEntityAlive()&&!fits(p,.6f,1.8f)){say(p,"space");return;}
@@ -97,7 +110,7 @@ public final class NativeMorph {
         if(op==6){NativeForm f=find(p,key);if(f!=null)NetworkHandler.CHANNEL_INSTANCE.sendTo(new NativeMorphMessage(p.getUniqueID(),f.data,"preview"),p);return;}
         if(op==0){transform(p,key);return;}if(op==4){if(TemporalSystem.canMove(p))NativeMorphPowers.activate(p);return;}
         NativeForm f=find(p,key);if(f==null)return;
-        if(op==2){if(key.equals(state(p).getString("active"))){demorph(p);if(key.equals(state(p).getString("active")))return;}NBTTagList a=state(p).getTagList("forms",10);for(int i=a.tagCount()-1;i>=0;i--)if(a.getCompoundTagAt(i).getString("key").equals(key))a.removeTag(i);}
+        if(op==2){if(PossessionSystem.active(p)&&key.equals(PossessionSystem.state(p).getCompoundTag("origin").getCompoundTag("native").getString("active")))return;if(key.equals(state(p).getString("active"))){demorph(p);if(key.equals(state(p).getString("active")))return;}NBTTagList a=state(p).getTagList("forms",10);for(int i=a.tagCount()-1;i>=0;i--)if(a.getCompoundTagAt(i).getString("key").equals(key))a.removeTag(i);}
         else if(op==3){NBTTagList a=state(p).getTagList("forms",10);for(int i=0;i<a.tagCount();i++){NBTTagCompound n=a.getCompoundTagAt(i);if(n.getString("key").equals(key))n.setBoolean("favorite",!n.getBoolean("favorite"));}}
         publish(p);
     }
@@ -115,6 +128,7 @@ public final class NativeMorph {
         Entity source=e.getSource().getTrueSource();if(!(source instanceof EntityPlayerMP))return;
         EntityPlayerMP p=(EntityPlayerMP)source;
         if(e.getEntityLiving().getEntityData().getBoolean("pocket_native_copy"))return;
+        PossessionSystem.recordVictory(p,e.getEntityLiving());
         if(!AbilityStorage.isUnlocked(p,AbilityType.MORPHISM)||!PocketConfig.morphEnabled)return;
         NativeForm f=NativeForm.capture(e.getEntityLiving());if(f==null)return;
         if(collect(p,f)){p.sendStatusMessage(new TextComponentTranslation("pocketmod.morph.acquired",f.name()),true);}publish(p);
@@ -125,6 +139,7 @@ public final class NativeMorph {
         if(!PocketConfig.morphEnabled||!AbilityStorage.isUnlocked(p,AbilityType.MORPHISM)){demorph(p);return;}
         // Vanilla recalculates standing/sneaking dimensions each tick; apply the body after that.
         if(!state(p).getBoolean("applied")){apply(p,f,true);state(p).setBoolean("applied",true);publish(p);}else apply(p,f,false);
+        if(PossessionSystem.active(p))PossessionSystem.refreshStats(p,f);
         NativeMorphPowers.tick(p,f);
     }
     @SubscribeEvent public void join(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e){if(e.player instanceof EntityPlayerMP){state(e.player).removeTag("applied");publish((EntityPlayerMP)e.player);}}

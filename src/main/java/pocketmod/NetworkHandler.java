@@ -57,6 +57,7 @@ public final class NetworkHandler {
         ExileDebug.snapshot(player);
         NBTTagCompound snapshot = PlayerData.root(player).copy();
         snapshot.removeTag("native_morph");
+        snapshot.setTag("possession",PossessionSystem.status(player));
         snapshot.setTag("temporal", TemporalSystem.status(player));
         SyncedState.write(player, snapshot);
         CHANNEL_INSTANCE.sendTo(new SyncMessage(snapshot), player);
@@ -151,6 +152,8 @@ public final class NetworkHandler {
                 || !Double.isFinite(m.value) || m.text == null || m.text.length() > 128) return;
         if (m.action == NetAction.TEMPORAL) { TemporalSystem.action(p,m.a,m.b);sync(p);return; }
         if (!TemporalSystem.canMove(p)) return;
+        if(m.action==NetAction.POSSESSION){PossessionSystem.action(p,m.a,m.b);return;}
+        if(PossessionSystem.active(p)&&(m.action==NetAction.TELEPORT_TOTEM||m.action==NetAction.TELEPORT_LAST_TOTEM))return;
         if(m.action==NetAction.NATIVE_MORPH){NativeMorph.action(p,m.a,m.text);return;}
         if (TemporalSystem.busy(p) && (m.action == NetAction.TOGGLE_POCKET || m.action == NetAction.OPEN_WAREHOUSE || m.action == NetAction.TOGGLE_SPECTOR)) return;
         if (ExileProgression.inMode(p) && (m.action == NetAction.TAKE_CREDIT || m.action == NetAction.SPIN_LOOT)) return;
@@ -168,7 +171,7 @@ public final class NetworkHandler {
                 || m.action == NetAction.TELEPORT_TOTEM
                 || m.action == NetAction.TELEPORT_LAST_TOTEM
                 || m.action == NetAction.DEATH_TOTEM_CHOICE;
-        if (MorphIntegration.isMorphed(p) && !shopAction && !totemAction) return;
+        if (MorphIntegration.isMorphed(p) && !shopAction && !totemAction && !(PossessionSystem.active(p)&&PossessionSystem.allowedMagic(m.action))) return;
         switch (m.action) {
             case RESURRECTION_READY: ResurrectionTotems.ready(p); break;
             case EXILE_DEBUG:

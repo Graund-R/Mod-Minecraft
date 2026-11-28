@@ -35,7 +35,7 @@ public final class MorphCatalogGui extends GuiScreen {
         for(int i=0;i<rows&&scroll+i<visible.size();i++){NativeForm f=visible.get(scroll+i);String n=(f.key().equals(selected)?"> ":"")+(f.data.getBoolean("favorite")?"★ ":"")+f.name();buttonList.add(new GuiButton(100+i,left,100+20*i,listWidth,18,fontRenderer.trimStringToWidth(n,listWidth-10)));}
         int bottom=height-28;int w=Math.max(56,(width-36)/5);
         String[] labels={tr("apply"),tr("human"),tr("favorite"),confirmDelete?tr("confirm"):tr("delete"),tr("close")};
-        for(int i=0;i<5;i++){GuiButton b=new GuiButton(10+i,8+i*(w+4),bottom,w,20,labels[i]);b.enabled=i==1||i==4||!selected.isEmpty();buttonList.add(b);}
+        for(int i=0;i<5;i++){GuiButton b=new GuiButton(10+i,8+i*(w+4),bottom,w,20,labels[i]);b.enabled=i==1||i==4||!selected.isEmpty();if(i==0&&PossessionSystem.active(player))b.enabled=false;buttonList.add(b);}
         if(!selected.equals(previewKey)){preview=null;previewKey=selected;if(!selected.isEmpty()&&!NativeMorphClient.PREVIEWS.containsKey(selected))NativeMorphClient.send(6,selected);}
     }
     @Override public void updateScreen(){search.updateCursorCounter();int v=NativeMorph.state(player).getTagList("forms",10).toString().hashCode();if(version!=v){version=v;rebuild();}}

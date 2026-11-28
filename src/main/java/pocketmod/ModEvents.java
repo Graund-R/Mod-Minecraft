@@ -69,7 +69,7 @@ public class ModEvents {
         } else if (src.getImmediateSource() instanceof EntityPlayerMP) {
             killer = (EntityPlayerMP) src.getImmediateSource();
         }
-        if (killer == null) return;
+        if (killer == null||PossessionSystem.active(killer)) return;
         if (!AbilityStorage.isUnlocked(killer, AbilityType.BLOODSUCKER)) return;
         // ближний бой: нет projectile / нет explosion
         if (src.isProjectile() || src.isExplosion()) return;

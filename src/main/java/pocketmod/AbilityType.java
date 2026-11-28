@@ -21,7 +21,12 @@ public enum AbilityType {
     DASH("dash", 300, 550, 900, 1400),
     MORPHISM("morphism", 500),
     TIME_REWIND("time_rewind", 700, 1400, 2400),
-    TIME_FUTURE("time_future", 1200, 2400, 4000);
+    TIME_FUTURE("time_future", 1200, 2400, 4000),
+    POSSESSION("possession",800,1400,2400,3600),
+    POSSESSION_HOSTILE("possession_hostile",1200),
+    POSSESSION_GREATER("possession_greater",2400),
+    POSSESSION_SURVIVAL("possession_survival",2500),
+    POSSESSION_ECONOMY("possession_economy",600,1000,1600,2400);
 
     public final String id;
     public final int[] levelCosts;

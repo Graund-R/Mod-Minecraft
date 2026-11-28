@@ -26,6 +26,7 @@ public final class Lang {
         ru_ru15(RU);
         ru_ru16(RU);
         ru_ru17(RU);
+        ru_ru18(RU);
         en_us0(EN);
         en_us1(EN);
         en_us2(EN);
@@ -44,6 +45,7 @@ public final class Lang {
         en_us15(EN);
         en_us16(EN);
         en_us17(EN);
+        en_us18(EN);
     }
     private static void ru_ru0(Map<String,String> m) {
         m.put("death.attack.pocketmod.infection", "%1$s поглотило заражение");
@@ -98,6 +100,8 @@ public final class Lang {
         m.put("key.pocketmod.morph_quick", "Последний облик / человек");
         m.put("key.pocketmod.phase", "Фазовый шаг (в духе)");
         m.put("key.pocketmod.pocket", "Карманное измерение");
+        m.put("key.pocketmod.possession", "Переселиться в цель (Shift — покинуть)");
+        m.put("key.pocketmod.possession_release", "Покинуть носителя");
         m.put("key.pocketmod.scanner", "Сканер руд");
         m.put("key.pocketmod.shield", "Щит из маны");
         m.put("key.pocketmod.slow", "Замедление времени");
@@ -112,12 +116,17 @@ public final class Lang {
         m.put("pocketmod.ability.magnet", "Магнит");
         m.put("pocketmod.ability.morphism", "Метаморф");
         m.put("pocketmod.ability.pocket", "Карманное измерение");
+        m.put("pocketmod.ability.possession", "Переселение");
+        m.put("pocketmod.ability.possession_economy", "Экономичное переселение");
+    }
+    private static void ru_ru1(Map<String,String> m) {
+        m.put("pocketmod.ability.possession_greater", "Высшее подчинение");
+        m.put("pocketmod.ability.possession_hostile", "Подчинение врагов");
+        m.put("pocketmod.ability.possession_survival", "Переживание смерти");
         m.put("pocketmod.ability.scanner", "Сканер руд");
         m.put("pocketmod.ability.shield", "Щит из маны");
         m.put("pocketmod.ability.slow", "Время: замедление");
         m.put("pocketmod.ability.softfall", "Мягкое падение");
-    }
-    private static void ru_ru1(Map<String,String> m) {
         m.put("pocketmod.ability.spector", "Спектор");
         m.put("pocketmod.ability.teleport", "Телепорт");
         m.put("pocketmod.ability.thermal", "Тепловизор");
@@ -181,6 +190,8 @@ public final class Lang {
         m.put("pocketmod.cfg.13.softFallL2Factor", "Множитель цены, ур. 2");
         m.put("pocketmod.cfg.13.softFallL2Factor.tooltip", "Во сколько раз дешевле на 2 уровне.");
         m.put("pocketmod.cfg.13.softFallMinDist", "Высота падения, ур. 1");
+    }
+    private static void ru_ru2(Map<String,String> m) {
         m.put("pocketmod.cfg.13.softFallMinDist.tooltip", "С какой высоты включается (блоков).");
         m.put("pocketmod.cfg.13.softFallMinDistL2", "Высота падения, ур. 2");
         m.put("pocketmod.cfg.13.softFallMinDistL2.tooltip", "С какой высоты включается (блоков).");
@@ -188,8 +199,6 @@ public final class Lang {
         m.put("pocketmod.cfg.13.softFallSpeed.tooltip", "Блоков за тик, пока активно мягкое падение.");
         m.put("pocketmod.cfg.14.magnetRadius1", "Радиус магнита, ур. 1");
         m.put("pocketmod.cfg.14.magnetRadius1.tooltip", "Радиус притяжения предметов в блоках.");
-    }
-    private static void ru_ru2(Map<String,String> m) {
         m.put("pocketmod.cfg.14.magnetRadius2", "Радиус магнита, ур. 2");
         m.put("pocketmod.cfg.14.magnetRadius2.tooltip", "Радиус притяжения предметов в блоках.");
         m.put("pocketmod.cfg.15.slowBubbleRadius", "Радиус пузыря замедления");
@@ -253,6 +262,8 @@ public final class Lang {
         m.put("pocketmod.cfg.18.invisLevel1", "Цена: Невидимость, ур. 1");
         m.put("pocketmod.cfg.18.invisLevel1.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.invisLevel2", "Цена: Невидимость, ур. 2");
+    }
+    private static void ru_ru3(Map<String,String> m) {
         m.put("pocketmod.cfg.18.invisLevel2.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.invisLevel3", "Цена: Невидимость, ур. 3");
         m.put("pocketmod.cfg.18.invisLevel3.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
@@ -260,8 +271,6 @@ public final class Lang {
         m.put("pocketmod.cfg.18.magnetLevel1.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.magnetLevel2", "Цена: Магнит, ур. 2");
         m.put("pocketmod.cfg.18.magnetLevel2.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
-    }
-    private static void ru_ru3(Map<String,String> m) {
         m.put("pocketmod.cfg.18.pocketLevel1", "Цена: Карманное измерение, ур. 1");
         m.put("pocketmod.cfg.18.pocketLevel1.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.pocketLevel2", "Цена: Карманное измерение, ур. 2");
@@ -325,6 +334,8 @@ public final class Lang {
         m.put("pocketmod.cfg.19.autoTargets", "Все руды из других модов");
         m.put("pocketmod.cfg.19.autoTargets.tooltip", "Добавлять в сканер все руды из OreDictionary (oreCopper, oreTin и т.д.), а не только список выше.");
         m.put("pocketmod.cfg.19.oreScannerDrain", "Расход маны в секунду");
+    }
+    private static void ru_ru4(Map<String,String> m) {
         m.put("pocketmod.cfg.19.oreScannerDrain.tooltip", "Пока сканер включён.");
         m.put("pocketmod.cfg.19.oreScannerPeriodTicks", "Период импульса, тики");
         m.put("pocketmod.cfg.19.oreScannerPeriodTicks.tooltip", "Как часто сканер делает импульс (20 тиков = 1 сек). Найденные руды остаются на экране до следующего импульса, как на сонаре.");
@@ -332,8 +343,6 @@ public final class Lang {
         m.put("pocketmod.cfg.19.oreScannerVertical.tooltip", "Блоков вверх и вниз от игрока.");
         m.put("pocketmod.cfg.19.radii", "Радиус по уровням");
         m.put("pocketmod.cfg.19.radii.tooltip", "Три числа: уровни 1, 2, 3.");
-    }
-    private static void ru_ru4(Map<String,String> m) {
         m.put("pocketmod.cfg.19.targets", "Какие руды подсвечивать");
         m.put("pocketmod.cfg.19.targets.tooltip", "OreDictionary-имена (oreDiamond) или id блоков (minecraft:diamond_ore).");
         m.put("pocketmod.cfg.2.creditDurationSec", "Срок кредита, сек");
@@ -397,6 +406,8 @@ public final class Lang {
         m.put("pocketmod.cfg.22.cyclicCalmHigh.tooltip", "До следующего обычного утоления шкала должна подняться хотя бы до этого значения.");
         m.put("pocketmod.cfg.22.cyclicCalmLow", "Утоление: нижний порог шкалы");
         m.put("pocketmod.cfg.22.cyclicCalmLow.tooltip", "Охота должна опустить жажду ниже этого значения для передышки.");
+    }
+    private static void ru_ru5(Map<String,String> m) {
         m.put("pocketmod.cfg.22.cyclicCalmMax", "Утоление: максимум передышки, сек");
         m.put("pocketmod.cfg.22.cyclicCalmMax.tooltip", "Верхняя граница случайной длительности обычного утоления.");
         m.put("pocketmod.cfg.22.cyclicCalmMin", "Утоление: минимум передышки, сек");
@@ -404,8 +415,6 @@ public final class Lang {
         m.put("pocketmod.cfg.22.cyclicCalmRate", "Утоление: множитель скорости");
         m.put("pocketmod.cfg.22.cyclicCalmRate.tooltip", "0.25 = шкала заполняется в четыре раза медленнее во время передышки.");
         m.put("pocketmod.cfg.22.cyclicHabitMax", "Привыкание: максимум");
-    }
-    private static void ru_ru5(Map<String,String> m) {
         m.put("pocketmod.cfg.22.cyclicHabitMax.tooltip", "Верхний предел привыкания. По умолчанию 6.");
         m.put("pocketmod.cfg.22.cyclicHabitRate", "Привыкание: прибавка к скорости");
         m.put("pocketmod.cfg.22.cyclicHabitRate.tooltip", "0.15 = плюс 15% к скорости за каждый уровень привыкания.");
@@ -469,6 +478,8 @@ public final class Lang {
         m.put("pocketmod.cfg.22.nextTrialMax.tooltip", "Максимальное расстояние до следующего испытания.");
         m.put("pocketmod.cfg.22.nextTrialMin", "Между испытаниями: минимум блоков");
         m.put("pocketmod.cfg.22.nextTrialMin.tooltip", "Минимальное расстояние до следующего испытания.");
+    }
+    private static void ru_ru6(Map<String,String> m) {
         m.put("pocketmod.cfg.22.pocketCooldown", "Восстановление убежища, сек");
         m.put("pocketmod.cfg.22.pocketCooldown.tooltip", "Время восстановления запаса убежища вне Кармана.");
         m.put("pocketmod.cfg.22.pocketSeconds", "Время убежища, сек");
@@ -476,8 +487,6 @@ public final class Lang {
         m.put("pocketmod.cfg.22.pursuerCap", "Общий предел преследователей");
         m.put("pocketmod.cfg.22.pursuerCap.tooltip", "Исходный предел; итог зависит от стадии и ограничений каждого типа.");
         m.put("pocketmod.cfg.22.recoveryDelay", "Восстановление чанка: задержка, сек");
-    }
-    private static void ru_ru6(Map<String,String> m) {
         m.put("pocketmod.cfg.22.recoveryDelay.tooltip", "Через сколько секунд отсутствия начинается восстановление.");
         m.put("pocketmod.cfg.22.recoveryRate", "Скорость восстановления заражения");
         m.put("pocketmod.cfg.22.recoveryRate.tooltip", "Сколько секунд заражения снимается за секунду отсутствия.");
@@ -541,6 +550,8 @@ public final class Lang {
         m.put("pocketmod.cfg.4.silenceTicks.tooltip", "Сколько тиков мобы игнорируют тебя после телепорта (20 тиков = 1 сек).");
         m.put("pocketmod.cfg.4.slowSound", "Понижать звуки при замедлении");
         m.put("pocketmod.cfg.4.slowSound.tooltip", "Опускать тон звуков, пока время замедлено.");
+    }
+    private static void ru_ru7(Map<String,String> m) {
         m.put("pocketmod.cfg.4.teleportBaseRange", "Дальность телепорта, ур. 1");
         m.put("pocketmod.cfg.4.teleportBaseRange.tooltip", "Максимальная дальность в блоках.");
         m.put("pocketmod.cfg.4.teleportCostPerBlock", "Мана за блок телепорта");
@@ -548,8 +559,6 @@ public final class Lang {
         m.put("pocketmod.cfg.4.teleportRange2", "Дальность телепорта, ур. 2");
         m.put("pocketmod.cfg.4.teleportRange2.tooltip", "Максимальная дальность в блоках.");
         m.put("pocketmod.cfg.4.teleportRange3", "Дальность телепорта, ур. 3");
-    }
-    private static void ru_ru7(Map<String,String> m) {
         m.put("pocketmod.cfg.4.teleportRange3.tooltip", "Максимальная дальность в блоках.");
         m.put("pocketmod.cfg.4.teleportRefraction", "Искажение пространства при телепортации");
         m.put("pocketmod.cfg.4.teleportSounds", "Звуки телепортации");
@@ -613,6 +622,8 @@ public final class Lang {
         m.put("pocketmod.cfg.9.shieldManaPerDamage", "Мана за 1 урон");
         m.put("pocketmod.cfg.9.shieldManaPerDamage.tooltip", "Сколько маны уходит на поглощение единицы урона.");
         m.put("pocketmod.cfg.9.shieldUpkeepBase", "Расход щита в покое");
+    }
+    private static void ru_ru8(Map<String,String> m) {
         m.put("pocketmod.cfg.9.shieldUpkeepBase.tooltip", "Мана в секунду, которую щит тянет сразу после включения, даже если урона нет.");
         m.put("pocketmod.cfg.9.shieldUpkeepRamp", "Рост расхода щита");
         m.put("pocketmod.cfg.9.shieldUpkeepRamp.tooltip", "На сколько растёт расход (мана/сек) за каждую секунду, пока щит включён. Чем дольше щит работает, тем дороже.");
@@ -620,8 +631,6 @@ public final class Lang {
         m.put("pocketmod.cfg.cat.1", "Управление");
         m.put("pocketmod.cfg.cat.10", "Полёт");
         m.put("pocketmod.cfg.cat.11", "Тело");
-    }
-    private static void ru_ru8(Map<String,String> m) {
         m.put("pocketmod.cfg.cat.12", "Удача (лутка)");
         m.put("pocketmod.cfg.cat.13", "Мягкое падение");
         m.put("pocketmod.cfg.cat.14", "Магнит");
@@ -685,6 +694,8 @@ public final class Lang {
         m.put("pocketmod.debug.pause", "Пауза заражения");
         m.put("pocketmod.debug.paused", "[ПАУЗА]");
         m.put("pocketmod.debug.pending", "До группы: %s с · запрошена стадия %s (0 = нет очереди)");
+    }
+    private static void ru_ru9(Map<String,String> m) {
         m.put("pocketmod.debug.readonly", "Изменения доступны владельцу одиночного мира или оператору.");
         m.put("pocketmod.debug.reason_clean", "чистая область, угроз пока нет");
         m.put("pocketmod.debug.reason_creative", "выключен в творчестве");
@@ -692,8 +703,6 @@ public final class Lang {
         m.put("pocketmod.debug.reason_ready", "активен");
         m.put("pocketmod.debug.reason_shelter", "убежище");
         m.put("pocketmod.debug.reason_spectator", "выключен в наблюдателе");
-    }
-    private static void ru_ru9(Map<String,String> m) {
         m.put("pocketmod.debug.reject", "Отказы: земля %s · место %s · взгляд %s · путь %s · чанк %s · моды %s");
         m.put("pocketmod.debug.respawns", "После смерти: %s сек; ожидают: %s; ближайший: %s сек");
         m.put("pocketmod.debug.result", "Последняя попытка: %s · создано %s · всего %s");
@@ -757,6 +766,8 @@ public final class Lang {
         m.put("pocketmod.exile.shelter_expired", "Время убежища исчерпано.");
         m.put("pocketmod.exile.shelter_warning", "В убежище осталось 3 минуты.");
         m.put("pocketmod.exile.shop", "Магазин изгнанника");
+    }
+    private static void ru_ru10(Map<String,String> m) {
         m.put("pocketmod.exile.stage_1", "Местность искажается. Появились скелеты-лучники.");
         m.put("pocketmod.exile.stage_2", "Живые существа бегут. К преследователям присоединились вредины.");
         m.put("pocketmod.exile.stage_3", "Заражение усилилось. Появились скелеты-иссушители.");
@@ -764,8 +775,6 @@ public final class Lang {
         m.put("pocketmod.exile.thirst_bar", "Жажда %s%%");
         m.put("pocketmod.exile.thirst_severe", "Кровавое неистовство! Скорость и урон повышены, но жажда отнимает здоровье.");
         m.put("pocketmod.exile.thirst_warning", "Жажда крови нарастает. Найди достойного противника.");
-    }
-    private static void ru_ru10(Map<String,String> m) {
         m.put("pocketmod.exile.totem_overworld", "Тотем возрождения можно установить только в обычном мире.");
         m.put("pocketmod.exile.totem_set", "Тотем возрождения установлен. Следующее возрождение использует последний установленный тотем.");
         m.put("pocketmod.exile.totem_used", "Последний тотем израсходован. Возродись, чтобы вернуться к нему.");
@@ -829,6 +838,8 @@ public final class Lang {
         m.put("pocketmod.gui.totem_slots", "Слоты: %s/%s");
         m.put("pocketmod.gui.totems_title", "Тотемы");
         m.put("pocketmod.gui.upgrade", "Улучшить %s");
+    }
+    private static void ru_ru11(Map<String,String> m) {
         m.put("pocketmod.gui.warehouse_open", "Открыть склад");
         m.put("pocketmod.gui.warehouse_short", "Склад");
         m.put("pocketmod.gui.warehouse_slots", "Слоты: %s/%s");
@@ -836,8 +847,6 @@ public final class Lang {
         m.put("pocketmod.hud.m", "м");
         m.put("pocketmod.hud.scanner", "Сканер руд");
         m.put("pocketmod.hud.scanner_next", "следующий импульс через %s с");
-    }
-    private static void ru_ru11(Map<String,String> m) {
         m.put("pocketmod.hud.scanner_none", "ничего не найдено");
         m.put("pocketmod.hud.scanner_wait", "ищу...");
         m.put("pocketmod.info.bloodsucker.change.heal", "Лечение от максимального здоровья цели: %s%% → %s%%");
@@ -894,6 +903,29 @@ public final class Lang {
         m.put("pocketmod.info.pocket.key", "%s - вход и выход");
         m.put("pocketmod.info.pocket.l1", "Вход и выход. Вход платный, выход бесплатный.");
         m.put("pocketmod.info.pocket.l2", "Вход дешевле на %s%%.");
+        m.put("pocketmod.info.possession.desc", "Захват живого тела без лечения. P — цель, Shift+P — выход. Инвентарь и прогресс остаются твоими. Освобождённый моб возвращается под свой ИИ.");
+        m.put("pocketmod.info.possession.key", "Клавиши переселения переназначаются в настройках управления.");
+        m.put("pocketmod.info.possession.l1", "Дальность: 8 блоков.");
+        m.put("pocketmod.info.possession.l2", "Дальность: 16 блоков.");
+        m.put("pocketmod.info.possession.l3", "Дальность: 32 блоков.");
+        m.put("pocketmod.info.possession.l4", "Дальность: 64 блоков.");
+        m.put("pocketmod.info.possession_economy.desc", "Уменьшает цену каждого переселения; расходы зависят от опасности и отношения цели.");
+    }
+    private static void ru_ru12(Map<String,String> m) {
+        m.put("pocketmod.info.possession_economy.key", "Клавиши переселения переназначаются в настройках управления.");
+        m.put("pocketmod.info.possession_economy.l1", "Скидка: 10%.");
+        m.put("pocketmod.info.possession_economy.l2", "Скидка: 25%.");
+        m.put("pocketmod.info.possession_economy.l3", "Скидка: 40%.");
+        m.put("pocketmod.info.possession_economy.l4", "Скидка: 50%.");
+        m.put("pocketmod.info.possession_greater.desc", "Разрешает особо сильные тела после двух полноценных побед над видом.");
+        m.put("pocketmod.info.possession_greater.key", "Клавиши переселения переназначаются в настройках управления.");
+        m.put("pocketmod.info.possession_greater.l1", "Разрешает особо сильные тела после двух полноценных побед над видом.");
+        m.put("pocketmod.info.possession_hostile.desc", "Разрешает захватывать враждебных существ.");
+        m.put("pocketmod.info.possession_hostile.key", "Клавиши переселения переназначаются в настройках управления.");
+        m.put("pocketmod.info.possession_hostile.l1", "Разрешает захватывать враждебных существ.");
+        m.put("pocketmod.info.possession_survival.desc", "При гибели носителя возвращает исходное тело с сохранённым перед переселением здоровьем. Носитель теряется.");
+        m.put("pocketmod.info.possession_survival.key", "Клавиши переселения переназначаются в настройках управления.");
+        m.put("pocketmod.info.possession_survival.l1", "При гибели носителя возвращает исходное тело с сохранённым перед переселением здоровьем. Носитель теряется.");
         m.put("pocketmod.info.scanner.change.radius", "Радиус: %s → %s бл.");
         m.put("pocketmod.info.scanner.desc", "Подсвечивает выбранные руды импульсом каждые %s с, на глубину до %s блоков вверх и вниз. Купи отдельно или открой уровень II через тепловизор III. Расход в списке уровней указан до множителя цен.");
         m.put("pocketmod.info.scanner.key", "%s - вкл/выкл");
@@ -908,8 +940,6 @@ public final class Lang {
         m.put("pocketmod.info.slow.change.factor", "Минимальная скорость времени: ×%s → ×%s");
         m.put("pocketmod.info.slow.change.stop", "Расход при остановке времени: %s маны/с");
         m.put("pocketmod.info.slow.desc", "Первая ветвь управления временем. Усиливает замедление до полной остановки на III уровне. Расход для одинакового замедления: 100% / 75% / 50%. Другие ветви открываются отдельно.");
-    }
-    private static void ru_ru12(Map<String,String> m) {
         m.put("pocketmod.info.slow.key", "%s - вкл/выкл; зажми и крути колесо - степень замедления");
         m.put("pocketmod.info.slow.l1", "Замедление до x%s.");
         m.put("pocketmod.info.slow.l2", "Замедление до x%s.");
@@ -952,6 +982,8 @@ public final class Lang {
         m.put("pocketmod.info.totem.desc", "Сохранённые точки телепорта с названиями. Метки видны в мире светлячком и в JourneyMap. Создание, удаление и телепорт платные.");
         m.put("pocketmod.info.totem.key", "Shift+%s - окно тотемов; удержание %s - к последнему тотему");
         m.put("pocketmod.info.totem.l1", "%s слотов.");
+    }
+    private static void ru_ru13(Map<String,String> m) {
         m.put("pocketmod.info.totem.l2", "%s слотов, телепорт дешевле на %s%%.");
         m.put("pocketmod.info.totem.l3", "%s слотов, телепорт дешевле на %s%%.");
         m.put("pocketmod.info.warehouse.change.slots", "Слоты склада: %s → %s");
@@ -980,8 +1012,6 @@ public final class Lang {
         m.put("pocketmod.loot.info", "Возврат игроку около %s%%. Гарантированный выигрыш через %s неудач");
         m.put("pocketmod.loot.out.big", "Крупный выигрыш (мана x3)");
         m.put("pocketmod.loot.out.buff", "Временный бафф");
-    }
-    private static void ru_ru13(Map<String,String> m) {
         m.put("pocketmod.loot.out.debuff", "Проклятие (дебафф, сильнее при большой ставке)");
         m.put("pocketmod.loot.out.discount", "Скидка в магазине");
         m.put("pocketmod.loot.out.item", "Припасы");
@@ -1024,6 +1054,8 @@ public final class Lang {
         m.put("pocketmod.morph.favorite", "Избранное");
         m.put("pocketmod.morph.human", "Человек");
         m.put("pocketmod.morph.passive.climb", "Лазание по стенам");
+    }
+    private static void ru_ru14(Map<String,String> m) {
         m.put("pocketmod.morph.passive.fireproof", "Огнестойкость");
         m.put("pocketmod.morph.passive.fly", "Полёт: двойной пробел");
         m.put("pocketmod.morph.passive.glide", "Планирование");
@@ -1052,8 +1084,6 @@ public final class Lang {
         m.put("pocketmod.msg.body_failed", "Не удалось оставить тело: Спектор отменён");
         m.put("pocketmod.msg.credit_default", "Кредит не погашен. Цены навсегда выросли: множитель теперь x%s");
         m.put("pocketmod.msg.credit_paid", "Кредит погашен: списано %s маны");
-    }
-    private static void ru_ru14(Map<String,String> m) {
         m.put("pocketmod.msg.credit_taken", "Кредит взят: вернуть %s за %s мин");
         m.put("pocketmod.msg.credit_warn_1", "Кредит: осталась 1 минута, к возврату %s");
         m.put("pocketmod.msg.credit_warn_5", "Кредит: осталось 5 минут, к возврату %s");
@@ -1096,6 +1126,8 @@ public final class Lang {
         m.put("pocketmod.msg.need_survival", "Спектор работает только в режиме выживания");
         m.put("pocketmod.msg.no_death_totem", "Нет тотема смерти");
         m.put("pocketmod.msg.no_mana", "Не хватает маны: нужно %s");
+    }
+    private static void ru_ru15(Map<String,String> m) {
         m.put("pocketmod.msg.phase_blocked", "Нельзя перейти внутрь блока");
         m.put("pocketmod.msg.phase_ok", "Фазовый шаг: тело перенесено");
         m.put("pocketmod.msg.phase_try", "Фазовый шаг...");
@@ -1124,8 +1156,6 @@ public final class Lang {
         m.put("pocketmod.msg.spector_need", "Сначала войди в Спектор (X)");
         m.put("pocketmod.msg.spector_off", "Мана кончилась: дух возвращается");
         m.put("pocketmod.msg.teleport_spector", "В облике духа телепорт заблокирован");
-    }
-    private static void ru_ru15(Map<String,String> m) {
         m.put("pocketmod.msg.teleport_unsafe", "Нет безопасной точки для телепорта");
         m.put("pocketmod.msg.temp_key_bought", "Железный ключ (одноразовый) куплен");
         m.put("pocketmod.msg.thermal_off", "Мана кончилась: тепловизор выключен");
@@ -1150,10 +1180,26 @@ public final class Lang {
         m.put("pocketmod.ore.oreLapis", "Лазурит");
         m.put("pocketmod.ore.oreQuartz", "Кварц");
         m.put("pocketmod.ore.oreRedstone", "Редстоун");
+        m.put("pocketmod.possession.aim", "Наведи прицел на живого моба в пределах дальности.");
+        m.put("pocketmod.possession.hidden", "За препятствиями нужен спектр или рентген.");
+        m.put("pocketmod.possession.hostile", "Для этой цели открой подчинение врагов.");
+        m.put("pocketmod.possession.hud", "Чужое тело");
+        m.put("pocketmod.possession.invalid", "Это тело сейчас недоступно.");
+        m.put("pocketmod.possession.locked", "Сначала открой метаморфизм и переселение.");
+        m.put("pocketmod.possession.mana", "Недостаточно маны для переселения.");
+        m.put("pocketmod.possession.need_parent", "Сначала открой предыдущую способность ветки.");
+        m.put("pocketmod.possession.occupied", "Это тело уже занято.");
+        m.put("pocketmod.possession.owned", "Нельзя захватить чужого питомца.");
+        m.put("pocketmod.possession.range", "Цель вне дальности или в другом измерении.");
+        m.put("pocketmod.possession.release_failed", "Не удалось освободить прежнее тело. Переселение отменено.");
+        m.put("pocketmod.possession.space", "Для исходного тела рядом недостаточно места.");
+        m.put("pocketmod.possession.strong", "Нужны высшее подчинение и две полноценные победы над этим видом.");
         m.put("pocketmod.shop.base", "Основа");
         m.put("pocketmod.shop.base_compass", "Компас испытаний");
         m.put("pocketmod.shop.base_compass.desc", "Указывает путь к текущему испытанию. Если компас потерян, здесь можно купить замену.");
         m.put("pocketmod.shop.base_inventory", "Свобода инвентаря");
+    }
+    private static void ru_ru16(Map<String,String> m) {
         m.put("pocketmod.shop.base_inventory.desc", "Каждая покупка открывает одну ячейку за 100 маны. Цена не растёт; скидки не применяются. Полоска показывает доступные ячейки из 36.");
         m.put("pocketmod.shop.base_weakness", "Снятие слабости");
         m.put("pocketmod.shop.base_weakness.desc", "Последовательно снимает стартовую слабость. Две ступени возвращают силу, необходимую для дальнейшего пути.");
@@ -1196,8 +1242,6 @@ public final class Lang {
         m.put("pocketmod.shop.regen.rent", "Аренда даёт бонус I уровня и заканчивается при покупке.");
         m.put("pocketmod.shop.rent.included", "Куплено навсегда");
         m.put("pocketmod.shop.rented", "аренда");
-    }
-    private static void ru_ru16(Map<String,String> m) {
         m.put("pocketmod.shop.subtitle", "Развивай свои способности");
         m.put("pocketmod.shop.undiscovered", "Пока не открыто");
         m.put("pocketmod.simple.bar", "Жажда %s/%s");
@@ -1226,6 +1270,8 @@ public final class Lang {
         m.put("pocketmod.simple.model_legacy", "прежняя контекстная");
         m.put("pocketmod.simple.model_simple", "простая тестовая");
         m.put("pocketmod.simple.night", "Режим времени: %s; для жажды сейчас %s");
+    }
+    private static void ru_ru17(Map<String,String> m) {
         m.put("pocketmod.simple.rate", "Ускорение %s/%s · темп ×%s · скорость теста ×%s");
         m.put("pocketmod.simple.status", "Состояние: %s");
         m.put("pocketmod.simple.status_active", "таймер идёт");
@@ -1268,8 +1314,6 @@ public final class Lang {
         m.put("pocketmod.temporal.death_choice", "Последний шанс: U или /stasis rewind 5. Возврат через 60 с");
         m.put("pocketmod.temporal.empty", "Нужны заряды — Shift+ПКМ");
         m.put("pocketmod.temporal.empty_mana", "Недостаточно маны для управления временем");
-    }
-    private static void ru_ru17(Map<String,String> m) {
         m.put("pocketmod.temporal.family", "Управление временем");
         m.put("pocketmod.temporal.hint_record", "%s — начать обратный ход");
         m.put("pocketmod.temporal.hint_return", "%s — остановить возврат и остаться здесь");
@@ -1298,6 +1342,8 @@ public final class Lang {
         m.put("pocketmod.temporal.preview_started", "Точка будущего сохранена. Повторное нажатие запустит обратный ход.");
         m.put("pocketmod.temporal.rewind_charge", "Перемотка +20 с: 1 око Эндера");
         m.put("pocketmod.temporal.same_dimension", "Для перемотки все игроки должны быть в одном измерении");
+    }
+    private static void ru_ru18(Map<String,String> m) {
         m.put("pocketmod.temporal.share_off", "Другие игроки двигаются: нет");
         m.put("pocketmod.temporal.share_on", "Другие игроки двигаются: да");
         m.put("pocketmod.temporal.shop", "Магазин и прокачка");
@@ -1361,6 +1407,8 @@ public final class Lang {
         m.put("key.pocketmod.morph_quick", "Last form / human");
         m.put("key.pocketmod.phase", "Phase step (in spirit form)");
         m.put("key.pocketmod.pocket", "Pocket Dimension");
+        m.put("key.pocketmod.possession", "Possess target (Sneak to leave)");
+        m.put("key.pocketmod.possession_release", "Leave carrier");
         m.put("key.pocketmod.scanner", "Ore Scanner");
         m.put("key.pocketmod.shield", "Mana Shield");
         m.put("key.pocketmod.slow", "Time Slow");
@@ -1375,12 +1423,17 @@ public final class Lang {
         m.put("pocketmod.ability.magnet", "Magnet");
         m.put("pocketmod.ability.morphism", "Metamorphosis");
         m.put("pocketmod.ability.pocket", "Pocket Dimension");
+        m.put("pocketmod.ability.possession", "Possession");
+        m.put("pocketmod.ability.possession_economy", "Possession efficiency");
+    }
+    private static void en_us1(Map<String,String> m) {
+        m.put("pocketmod.ability.possession_greater", "Greater possession");
+        m.put("pocketmod.ability.possession_hostile", "Hostile possession");
+        m.put("pocketmod.ability.possession_survival", "Survive carrier death");
         m.put("pocketmod.ability.scanner", "Ore Scanner");
         m.put("pocketmod.ability.shield", "Mana Shield");
         m.put("pocketmod.ability.slow", "Time: Slowdown");
         m.put("pocketmod.ability.softfall", "Soft Fall");
-    }
-    private static void en_us1(Map<String,String> m) {
         m.put("pocketmod.ability.spector", "Spector");
         m.put("pocketmod.ability.teleport", "Teleport");
         m.put("pocketmod.ability.thermal", "Thermal Vision");
@@ -1444,6 +1497,8 @@ public final class Lang {
         m.put("pocketmod.cfg.13.softFallL2Factor", "Множитель цены, ур. 2");
         m.put("pocketmod.cfg.13.softFallL2Factor.tooltip", "Во сколько раз дешевле на 2 уровне.");
         m.put("pocketmod.cfg.13.softFallMinDist", "Высота падения, ур. 1");
+    }
+    private static void en_us2(Map<String,String> m) {
         m.put("pocketmod.cfg.13.softFallMinDist.tooltip", "С какой высоты включается (блоков).");
         m.put("pocketmod.cfg.13.softFallMinDistL2", "Высота падения, ур. 2");
         m.put("pocketmod.cfg.13.softFallMinDistL2.tooltip", "С какой высоты включается (блоков).");
@@ -1451,8 +1506,6 @@ public final class Lang {
         m.put("pocketmod.cfg.13.softFallSpeed.tooltip", "Блоков за тик, пока активно мягкое падение.");
         m.put("pocketmod.cfg.14.magnetRadius1", "Радиус магнита, ур. 1");
         m.put("pocketmod.cfg.14.magnetRadius1.tooltip", "Радиус притяжения предметов в блоках.");
-    }
-    private static void en_us2(Map<String,String> m) {
         m.put("pocketmod.cfg.14.magnetRadius2", "Радиус магнита, ур. 2");
         m.put("pocketmod.cfg.14.magnetRadius2.tooltip", "Радиус притяжения предметов в блоках.");
         m.put("pocketmod.cfg.15.slowBubbleRadius", "Радиус пузыря замедления");
@@ -1516,6 +1569,8 @@ public final class Lang {
         m.put("pocketmod.cfg.18.invisLevel1", "Цена: Невидимость, ур. 1");
         m.put("pocketmod.cfg.18.invisLevel1.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.invisLevel2", "Цена: Невидимость, ур. 2");
+    }
+    private static void en_us3(Map<String,String> m) {
         m.put("pocketmod.cfg.18.invisLevel2.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.invisLevel3", "Цена: Невидимость, ур. 3");
         m.put("pocketmod.cfg.18.invisLevel3.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
@@ -1523,8 +1578,6 @@ public final class Lang {
         m.put("pocketmod.cfg.18.magnetLevel1.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.magnetLevel2", "Цена: Магнит, ур. 2");
         m.put("pocketmod.cfg.18.magnetLevel2.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
-    }
-    private static void en_us3(Map<String,String> m) {
         m.put("pocketmod.cfg.18.pocketLevel1", "Цена: Карманное измерение, ур. 1");
         m.put("pocketmod.cfg.18.pocketLevel1.tooltip", "Цена этого уровня в магазине. Если стоит 0, используется цена по умолчанию.");
         m.put("pocketmod.cfg.18.pocketLevel2", "Цена: Карманное измерение, ур. 2");
@@ -1588,6 +1641,8 @@ public final class Lang {
         m.put("pocketmod.cfg.19.autoTargets", "Все руды из других модов");
         m.put("pocketmod.cfg.19.autoTargets.tooltip", "Добавлять в сканер все руды из OreDictionary (oreCopper, oreTin и т.д.), а не только список выше.");
         m.put("pocketmod.cfg.19.oreScannerDrain", "Расход маны в секунду");
+    }
+    private static void en_us4(Map<String,String> m) {
         m.put("pocketmod.cfg.19.oreScannerDrain.tooltip", "Пока сканер включён.");
         m.put("pocketmod.cfg.19.oreScannerPeriodTicks", "Период импульса, тики");
         m.put("pocketmod.cfg.19.oreScannerPeriodTicks.tooltip", "Как часто сканер делает импульс (20 тиков = 1 сек). Найденные руды остаются на экране до следующего импульса, как на сонаре.");
@@ -1595,8 +1650,6 @@ public final class Lang {
         m.put("pocketmod.cfg.19.oreScannerVertical.tooltip", "Блоков вверх и вниз от игрока.");
         m.put("pocketmod.cfg.19.radii", "Радиус по уровням");
         m.put("pocketmod.cfg.19.radii.tooltip", "Три числа: уровни 1, 2, 3.");
-    }
-    private static void en_us4(Map<String,String> m) {
         m.put("pocketmod.cfg.19.targets", "Какие руды подсвечивать");
         m.put("pocketmod.cfg.19.targets.tooltip", "OreDictionary-имена (oreDiamond) или id блоков (minecraft:diamond_ore).");
         m.put("pocketmod.cfg.2.creditDurationSec", "Срок кредита, сек");
@@ -1660,6 +1713,8 @@ public final class Lang {
         m.put("pocketmod.cfg.22.cyclicCalmHigh.tooltip", "Cyclic bloodthirst parameter. Default and valid range are shown in settings.");
         m.put("pocketmod.cfg.22.cyclicCalmLow", "Calm relief threshold");
         m.put("pocketmod.cfg.22.cyclicCalmLow.tooltip", "Cyclic bloodthirst parameter. Default and valid range are shown in settings.");
+    }
+    private static void en_us5(Map<String,String> m) {
         m.put("pocketmod.cfg.22.cyclicCalmMax", "Maximum calm, seconds");
         m.put("pocketmod.cfg.22.cyclicCalmMax.tooltip", "Cyclic bloodthirst parameter. Default and valid range are shown in settings.");
         m.put("pocketmod.cfg.22.cyclicCalmMin", "Minimum calm, seconds");
@@ -1667,8 +1722,6 @@ public final class Lang {
         m.put("pocketmod.cfg.22.cyclicCalmRate", "Fill-rate multiplier during calm");
         m.put("pocketmod.cfg.22.cyclicCalmRate.tooltip", "Cyclic bloodthirst parameter. Default and valid range are shown in settings.");
         m.put("pocketmod.cfg.22.cyclicHabitMax", "Maximum habit");
-    }
-    private static void en_us5(Map<String,String> m) {
         m.put("pocketmod.cfg.22.cyclicHabitMax.tooltip", "Cyclic bloodthirst parameter. Default and valid range are shown in settings.");
         m.put("pocketmod.cfg.22.cyclicHabitRate", "Fill-rate increase per habit level");
         m.put("pocketmod.cfg.22.cyclicHabitRate.tooltip", "Cyclic bloodthirst parameter. Default and valid range are shown in settings.");
@@ -1732,6 +1785,8 @@ public final class Lang {
         m.put("pocketmod.cfg.22.nextTrialMax.tooltip", "Maximum distance between trials.");
         m.put("pocketmod.cfg.22.nextTrialMin", "Minimum distance between trials");
         m.put("pocketmod.cfg.22.nextTrialMin.tooltip", "Minimum distance between trials.");
+    }
+    private static void en_us6(Map<String,String> m) {
         m.put("pocketmod.cfg.22.pocketCooldown", "Shelter recovery time, seconds");
         m.put("pocketmod.cfg.22.pocketCooldown.tooltip", "Shelter recovery time, seconds.");
         m.put("pocketmod.cfg.22.pocketSeconds", "Shelter time, seconds");
@@ -1739,8 +1794,6 @@ public final class Lang {
         m.put("pocketmod.cfg.22.pursuerCap", "Pursuer population ceiling");
         m.put("pocketmod.cfg.22.pursuerCap.tooltip", "Pursuer population ceiling.");
         m.put("pocketmod.cfg.22.recoveryDelay", "Chunk recovery delay, seconds");
-    }
-    private static void en_us6(Map<String,String> m) {
         m.put("pocketmod.cfg.22.recoveryDelay.tooltip", "Chunk recovery delay, seconds.");
         m.put("pocketmod.cfg.22.recoveryRate", "Contamination recovery rate");
         m.put("pocketmod.cfg.22.recoveryRate.tooltip", "Contamination recovery rate.");
@@ -1804,6 +1857,8 @@ public final class Lang {
         m.put("pocketmod.cfg.4.silenceTicks.tooltip", "Сколько тиков мобы игнорируют тебя после телепорта (20 тиков = 1 сек).");
         m.put("pocketmod.cfg.4.slowSound", "Понижать звуки при замедлении");
         m.put("pocketmod.cfg.4.slowSound.tooltip", "Опускать тон звуков, пока время замедлено.");
+    }
+    private static void en_us7(Map<String,String> m) {
         m.put("pocketmod.cfg.4.teleportBaseRange", "Дальность телепорта, ур. 1");
         m.put("pocketmod.cfg.4.teleportBaseRange.tooltip", "Максимальная дальность в блоках.");
         m.put("pocketmod.cfg.4.teleportCostPerBlock", "Мана за блок телепорта");
@@ -1811,8 +1866,6 @@ public final class Lang {
         m.put("pocketmod.cfg.4.teleportRange2", "Дальность телепорта, ур. 2");
         m.put("pocketmod.cfg.4.teleportRange2.tooltip", "Максимальная дальность в блоках.");
         m.put("pocketmod.cfg.4.teleportRange3", "Дальность телепорта, ур. 3");
-    }
-    private static void en_us7(Map<String,String> m) {
         m.put("pocketmod.cfg.4.teleportRange3.tooltip", "Максимальная дальность в блоках.");
         m.put("pocketmod.cfg.4.teleportRefraction", "Teleport refraction");
         m.put("pocketmod.cfg.4.teleportSounds", "Teleport sounds");
@@ -1876,6 +1929,8 @@ public final class Lang {
         m.put("pocketmod.cfg.9.shieldManaPerDamage", "Мана за 1 урон");
         m.put("pocketmod.cfg.9.shieldManaPerDamage.tooltip", "Сколько маны уходит на поглощение единицы урона.");
         m.put("pocketmod.cfg.9.shieldUpkeepBase", "Расход щита в покое");
+    }
+    private static void en_us8(Map<String,String> m) {
         m.put("pocketmod.cfg.9.shieldUpkeepBase.tooltip", "Мана в секунду, которую щит тянет сразу после включения, даже если урона нет.");
         m.put("pocketmod.cfg.9.shieldUpkeepRamp", "Рост расхода щита");
         m.put("pocketmod.cfg.9.shieldUpkeepRamp.tooltip", "На сколько растёт расход (мана/сек) за каждую секунду, пока щит включён. Чем дольше щит работает, тем дороже.");
@@ -1883,8 +1938,6 @@ public final class Lang {
         m.put("pocketmod.cfg.cat.1", "Управление");
         m.put("pocketmod.cfg.cat.10", "Полёт");
         m.put("pocketmod.cfg.cat.11", "Тело");
-    }
-    private static void en_us8(Map<String,String> m) {
         m.put("pocketmod.cfg.cat.12", "Удача (лутка)");
         m.put("pocketmod.cfg.cat.13", "Мягкое падение");
         m.put("pocketmod.cfg.cat.14", "Магнит");
@@ -1948,6 +2001,8 @@ public final class Lang {
         m.put("pocketmod.debug.pause", "Pause exposure");
         m.put("pocketmod.debug.paused", "[PAUSED]");
         m.put("pocketmod.debug.pending", "Next wave: %s s · requested stage %s (0 = no queue)");
+    }
+    private static void en_us9(Map<String,String> m) {
         m.put("pocketmod.debug.readonly", "Only the single-player owner or an operator may change state.");
         m.put("pocketmod.debug.reason_clean", "clean area; no threat yet");
         m.put("pocketmod.debug.reason_creative", "disabled in creative");
@@ -1955,8 +2010,6 @@ public final class Lang {
         m.put("pocketmod.debug.reason_ready", "active");
         m.put("pocketmod.debug.reason_shelter", "shelter");
         m.put("pocketmod.debug.reason_spectator", "disabled in spectator");
-    }
-    private static void en_us9(Map<String,String> m) {
         m.put("pocketmod.debug.reject", "Rejected: floor %s · space %s · visible %s · path %s · unloaded %s · events %s");
         m.put("pocketmod.debug.respawns", "Respawn delay: %s sec; pending: %s; next: %s sec");
         m.put("pocketmod.debug.result", "Last attempt: %s · spawned %s · total %s");
@@ -2020,6 +2073,8 @@ public final class Lang {
         m.put("pocketmod.exile.shelter_expired", "Shelter time exhausted.");
         m.put("pocketmod.exile.shelter_warning", "Three minutes of shelter remaining.");
         m.put("pocketmod.exile.shop", "Exile shop");
+    }
+    private static void en_us10(Map<String,String> m) {
         m.put("pocketmod.exile.stage_1", "The area is distorting. Skeleton archers are appearing.");
         m.put("pocketmod.exile.stage_2", "Ordinary creatures flee. Vex join the pursuers.");
         m.put("pocketmod.exile.stage_3", "Wither skeletons are appearing.");
@@ -2027,8 +2082,6 @@ public final class Lang {
         m.put("pocketmod.exile.thirst_bar", "Bloodthirst %s%%");
         m.put("pocketmod.exile.thirst_severe", "Blood frenzy! Speed and damage increased, but bloodthirst drains health.");
         m.put("pocketmod.exile.thirst_warning", "Bloodthirst is growing. Find a worthy opponent.");
-    }
-    private static void en_us10(Map<String,String> m) {
         m.put("pocketmod.exile.totem_overworld", "Resurrection totems can only be placed in the Overworld.");
         m.put("pocketmod.exile.totem_set", "Resurrection totem placed. Your next resurrection uses your last placed totem.");
         m.put("pocketmod.exile.totem_used", "Your last totem was consumed. Respawn to return to its location.");
@@ -2092,6 +2145,8 @@ public final class Lang {
         m.put("pocketmod.gui.totem_slots", "Slots: %s/%s");
         m.put("pocketmod.gui.totems_title", "Totems");
         m.put("pocketmod.gui.upgrade", "Upgrade %s");
+    }
+    private static void en_us11(Map<String,String> m) {
         m.put("pocketmod.gui.warehouse_open", "Open warehouse");
         m.put("pocketmod.gui.warehouse_short", "Vault");
         m.put("pocketmod.gui.warehouse_slots", "Slots: %s/%s");
@@ -2099,8 +2154,6 @@ public final class Lang {
         m.put("pocketmod.hud.m", "m");
         m.put("pocketmod.hud.scanner", "Ore scanner");
         m.put("pocketmod.hud.scanner_next", "next pulse in %s s");
-    }
-    private static void en_us11(Map<String,String> m) {
         m.put("pocketmod.hud.scanner_none", "nothing found");
         m.put("pocketmod.hud.scanner_wait", "scanning...");
         m.put("pocketmod.info.bloodsucker.change.heal", "Healing from target maximum health: %s%% → %s%%");
@@ -2157,6 +2210,29 @@ public final class Lang {
         m.put("pocketmod.info.pocket.key", "%s - enter and leave");
         m.put("pocketmod.info.pocket.l1", "Enter and leave. Entering costs mana, leaving is free.");
         m.put("pocketmod.info.pocket.l2", "Entering is %s%% cheaper.");
+        m.put("pocketmod.info.possession.desc", "Borrow a living body without healing it. P: possess target. Sneak+P: leave. Your inventory and progress remain yours. Released carriers resume their AI.");
+        m.put("pocketmod.info.possession.key", "Possession keys can be rebound in Controls.");
+        m.put("pocketmod.info.possession.l1", "Range: 8 blocks.");
+        m.put("pocketmod.info.possession.l2", "Range: 16 blocks.");
+        m.put("pocketmod.info.possession.l3", "Range: 32 blocks.");
+        m.put("pocketmod.info.possession.l4", "Range: 64 blocks.");
+        m.put("pocketmod.info.possession_economy.desc", "Reduces transfer costs, based on target danger and allegiance.");
+    }
+    private static void en_us12(Map<String,String> m) {
+        m.put("pocketmod.info.possession_economy.key", "Possession keys can be rebound in Controls.");
+        m.put("pocketmod.info.possession_economy.l1", "Discount: 10%.");
+        m.put("pocketmod.info.possession_economy.l2", "Discount: 25%.");
+        m.put("pocketmod.info.possession_economy.l3", "Discount: 40%.");
+        m.put("pocketmod.info.possession_economy.l4", "Discount: 50%.");
+        m.put("pocketmod.info.possession_greater.desc", "Allows powerful carriers after two genuine victories over the species.");
+        m.put("pocketmod.info.possession_greater.key", "Possession keys can be rebound in Controls.");
+        m.put("pocketmod.info.possession_greater.l1", "Allows powerful carriers after two genuine victories over the species.");
+        m.put("pocketmod.info.possession_hostile.desc", "Allows possession of hostile creatures.");
+        m.put("pocketmod.info.possession_hostile.key", "Possession keys can be rebound in Controls.");
+        m.put("pocketmod.info.possession_hostile.l1", "Allows possession of hostile creatures.");
+        m.put("pocketmod.info.possession_survival.desc", "Carrier death restores your original body with its pre-possession health. The carrier is lost.");
+        m.put("pocketmod.info.possession_survival.key", "Possession keys can be rebound in Controls.");
+        m.put("pocketmod.info.possession_survival.l1", "Carrier death restores your original body with its pre-possession health. The carrier is lost.");
         m.put("pocketmod.info.scanner.change.radius", "Radius: %s → %s blocks");
         m.put("pocketmod.info.scanner.desc", "Highlights selected ores every %s s, up to %s blocks above and below. Buy it separately or unlock level II with Thermal Vision III. Level descriptions show drain before the price multiplier.");
         m.put("pocketmod.info.scanner.key", "%s - toggle");
@@ -2171,8 +2247,6 @@ public final class Lang {
         m.put("pocketmod.info.slow.change.factor", "Minimum time speed: ×%s → ×%s");
         m.put("pocketmod.info.slow.change.stop", "Drain while time is stopped: %s mana/s");
         m.put("pocketmod.info.slow.desc", "First time-control branch. Improves slowdown up to a full stop at level III. Cost at the same time factor: 100% / 75% / 50%. Other branches unlock separately.");
-    }
-    private static void en_us12(Map<String,String> m) {
         m.put("pocketmod.info.slow.key", "%s - on/off; hold it and scroll - slowdown strength");
         m.put("pocketmod.info.slow.l1", "Slowdown down to x%s.");
         m.put("pocketmod.info.slow.l2", "Slowdown down to x%s.");
@@ -2215,6 +2289,8 @@ public final class Lang {
         m.put("pocketmod.info.totem.desc", "Saved teleport points with names. Marked in the world by a firefly and in JourneyMap. Creating, deleting and teleporting cost mana.");
         m.put("pocketmod.info.totem.key", "Shift+%s - totem window; hold %s - to the last totem");
         m.put("pocketmod.info.totem.l1", "%s slots.");
+    }
+    private static void en_us13(Map<String,String> m) {
         m.put("pocketmod.info.totem.l2", "%s slots, teleport %s%% cheaper.");
         m.put("pocketmod.info.totem.l3", "%s slots, teleport %s%% cheaper.");
         m.put("pocketmod.info.warehouse.change.slots", "Warehouse slots: %s → %s");
@@ -2243,8 +2319,6 @@ public final class Lang {
         m.put("pocketmod.loot.info", "Return to player about %s%%. Guaranteed win in %s bad spins");
         m.put("pocketmod.loot.out.big", "Big win (mana x3)");
         m.put("pocketmod.loot.out.buff", "Temporary buff");
-    }
-    private static void en_us13(Map<String,String> m) {
         m.put("pocketmod.loot.out.debuff", "Curse (debuff, worse at higher stakes)");
         m.put("pocketmod.loot.out.discount", "Shop discount");
         m.put("pocketmod.loot.out.item", "Supplies");
@@ -2287,6 +2361,8 @@ public final class Lang {
         m.put("pocketmod.morph.favorite", "Favourite");
         m.put("pocketmod.morph.human", "Human");
         m.put("pocketmod.morph.passive.climb", "Wall climbing");
+    }
+    private static void en_us14(Map<String,String> m) {
         m.put("pocketmod.morph.passive.fireproof", "Fire immunity");
         m.put("pocketmod.morph.passive.fly", "Flight: double jump");
         m.put("pocketmod.morph.passive.glide", "Gliding");
@@ -2315,8 +2391,6 @@ public final class Lang {
         m.put("pocketmod.msg.body_failed", "Could not leave the body: Spector cancelled");
         m.put("pocketmod.msg.credit_default", "Credit not repaid. Prices are permanently higher: multiplier is now x%s");
         m.put("pocketmod.msg.credit_paid", "Credit repaid: %s mana charged");
-    }
-    private static void en_us14(Map<String,String> m) {
         m.put("pocketmod.msg.credit_taken", "Credit taken: repay %s within %s min");
         m.put("pocketmod.msg.credit_warn_1", "Credit: 1 minute left, owe %s");
         m.put("pocketmod.msg.credit_warn_5", "Credit: 5 minutes left, owe %s");
@@ -2359,6 +2433,8 @@ public final class Lang {
         m.put("pocketmod.msg.need_survival", "Spector only works in survival mode");
         m.put("pocketmod.msg.no_death_totem", "Нет тотема смерти");
         m.put("pocketmod.msg.no_mana", "Not enough mana: need %s");
+    }
+    private static void en_us15(Map<String,String> m) {
         m.put("pocketmod.msg.phase_blocked", "Cannot phase inside a block");
         m.put("pocketmod.msg.phase_ok", "Phase step done: the body moved to the spirit");
         m.put("pocketmod.msg.phase_try", "Phase step...");
@@ -2387,8 +2463,6 @@ public final class Lang {
         m.put("pocketmod.msg.spector_need", "Enter Spector first (X)");
         m.put("pocketmod.msg.spector_off", "Out of mana: the spirit returns");
         m.put("pocketmod.msg.teleport_spector", "Teleport is blocked while in spirit form");
-    }
-    private static void en_us15(Map<String,String> m) {
         m.put("pocketmod.msg.teleport_unsafe", "No safe spot to teleport");
         m.put("pocketmod.msg.temp_key_bought", "Iron key (single use) bought");
         m.put("pocketmod.msg.thermal_off", "Out of mana: thermal vision off");
@@ -2413,10 +2487,26 @@ public final class Lang {
         m.put("pocketmod.ore.oreLapis", "Lapis");
         m.put("pocketmod.ore.oreQuartz", "Quartz");
         m.put("pocketmod.ore.oreRedstone", "Redstone");
+        m.put("pocketmod.possession.aim", "Aim at a living creature within range.");
+        m.put("pocketmod.possession.hidden", "Specter or thermal vision is required through obstacles.");
+        m.put("pocketmod.possession.hostile", "Unlock hostile possession for this target.");
+        m.put("pocketmod.possession.hud", "Possessed body");
+        m.put("pocketmod.possession.invalid", "This body is unavailable.");
+        m.put("pocketmod.possession.locked", "Unlock morphing and possession first.");
+        m.put("pocketmod.possession.mana", "Not enough mana to possess this body.");
+        m.put("pocketmod.possession.need_parent", "Unlock the preceding ability first.");
+        m.put("pocketmod.possession.occupied", "This body is already occupied.");
+        m.put("pocketmod.possession.owned", "You cannot possess another player's pet.");
+        m.put("pocketmod.possession.range", "Target is beyond range or in another dimension.");
+        m.put("pocketmod.possession.release_failed", "Could not release the previous carrier. Transfer cancelled.");
+        m.put("pocketmod.possession.space", "Not enough space nearby for your original body.");
+        m.put("pocketmod.possession.strong", "Greater possession and two genuine victories over this species are required.");
         m.put("pocketmod.shop.base", "Essentials");
         m.put("pocketmod.shop.base_compass", "Trial compass");
         m.put("pocketmod.shop.base_compass.desc", "Points toward your current trial. Buy a replacement here if the compass is lost.");
         m.put("pocketmod.shop.base_inventory", "Inventory freedom");
+    }
+    private static void en_us16(Map<String,String> m) {
         m.put("pocketmod.shop.base_inventory.desc", "Each purchase unlocks one slot for 100 mana. The price stays fixed; discounts do not apply. The bar shows available slots out of 36.");
         m.put("pocketmod.shop.base_weakness", "Lift weakness");
         m.put("pocketmod.shop.base_weakness.desc", "Remove starting weakness in two stages to restore your strength for the journey.");
@@ -2459,8 +2549,6 @@ public final class Lang {
         m.put("pocketmod.shop.regen.rent", "Renting grants level I until you purchase it.");
         m.put("pocketmod.shop.rent.included", "Owned permanently");
         m.put("pocketmod.shop.rented", "rented");
-    }
-    private static void en_us16(Map<String,String> m) {
         m.put("pocketmod.shop.subtitle", "Develop your abilities");
         m.put("pocketmod.shop.undiscovered", "Not discovered yet");
         m.put("pocketmod.simple.bar", "Thirst %s/%s");
@@ -2489,6 +2577,8 @@ public final class Lang {
         m.put("pocketmod.simple.model_legacy", "original context model");
         m.put("pocketmod.simple.model_simple", "simple test model");
         m.put("pocketmod.simple.night", "Time setting: %s; thirst currently uses %s");
+    }
+    private static void en_us17(Map<String,String> m) {
         m.put("pocketmod.simple.rate", "Acceleration %s/%s · rate ×%s · test speed ×%s");
         m.put("pocketmod.simple.status", "State: %s");
         m.put("pocketmod.simple.status_active", "timer running");
@@ -2531,8 +2621,6 @@ public final class Lang {
         m.put("pocketmod.temporal.death_choice", "Last chance: U or /stasis rewind 5. Automatic return in 60 s");
         m.put("pocketmod.temporal.empty", "Recharge the dial with sneak+use");
         m.put("pocketmod.temporal.empty_mana", "Not enough mana to control time");
-    }
-    private static void en_us17(Map<String,String> m) {
         m.put("pocketmod.temporal.family", "Time Control");
         m.put("pocketmod.temporal.hint_record", "%s — begin rewinding");
         m.put("pocketmod.temporal.hint_return", "%s — stop returning and stay here");
@@ -2561,6 +2649,8 @@ public final class Lang {
         m.put("pocketmod.temporal.preview_started", "Future checkpoint saved. Press again to start rewinding.");
         m.put("pocketmod.temporal.rewind_charge", "Rewind +20 s: 1 eye of ender");
         m.put("pocketmod.temporal.same_dimension", "All players must be in the same dimension for rewind");
+    }
+    private static void en_us18(Map<String,String> m) {
         m.put("pocketmod.temporal.share_off", "Other players can move: no");
         m.put("pocketmod.temporal.share_on", "Other players can move: yes");
         m.put("pocketmod.temporal.shop", "Shop and upgrades");

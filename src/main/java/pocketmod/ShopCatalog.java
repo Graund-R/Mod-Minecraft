@@ -26,7 +26,7 @@ final class ShopCatalog {
         new Tab("body", false,
                 group("attributes"), effect(BodyEffects.SPEED), effect(BodyEffects.STRENGTH),
                 group("adaptation"), effect(BodyEffects.BREATH),
-                group("morph"), card(MORPHISM)),
+                group("morph"), card(MORPHISM),card(POSSESSION),card(POSSESSION_HOSTILE),card(POSSESSION_GREATER),card(POSSESSION_SURVIVAL),card(POSSESSION_ECONOMY)),
         new Tab("luck", true)
     };
 

@@ -8,11 +8,13 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public class ClientProxy extends CommonProxy {
     @Override public void preInit() {
         ClientHandler.registerRenderers();
+        PossessionClient.renderers();
     }
 
     @Override public void init() {
         ClientHandler.register();
         NativeMorphClient.register();
+        PossessionClient.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ModConfigEntry());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new DashVisuals());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new TeleportVisuals());

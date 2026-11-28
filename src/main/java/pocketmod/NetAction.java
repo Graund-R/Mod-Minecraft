@@ -39,7 +39,8 @@ public enum NetAction {
     EXILE_DEBUG(35),
     RESURRECTION_READY(36),
     TEMPORAL(37),
-    NATIVE_MORPH(38);
+    NATIVE_MORPH(38),
+    POSSESSION(39);
 
     public final int id;
     NetAction(int id) { this.id = id; }

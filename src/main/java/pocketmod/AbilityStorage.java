@@ -41,6 +41,8 @@ public class AbilityStorage {
 
     public static boolean tryUpgrade(EntityPlayer player, AbilityType type) {
         if (!ExileProgression.require(player, type.id)) return false;
+        AbilityType parent=PossessionSystem.parent(type);
+        if(parent!=null&&!isUnlocked(player,parent)){player.sendStatusMessage(new TextComponentTranslation("pocketmod.possession.need_parent"),true);return false;}
         if(TimeBranches.child(type)&&!AbilityStorage.isUnlocked(player,AbilityType.SLOW)) {
             player.sendStatusMessage(new TextComponentTranslation("pocketmod.temporal.need_parent"),true);return false;
         }

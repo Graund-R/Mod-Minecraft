@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 
-@Mod(modid = PocketMod.MODID, name = "Pocket Mod", version = "2.45", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = PocketMod.MODID, name = "Pocket Mod", version = "2.46", acceptedMinecraftVersions = "[1.12.2]",
         guiFactory = "pocketmod.ConfigGuiFactory")
 public class PocketMod {
 
@@ -51,7 +51,9 @@ public class PocketMod {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        EntityRegistry.registerModEntity(new ResourceLocation(MODID,"possession_echo"),EntityPossessionEcho.class,"possession_echo",3,this,96,2,false);
         MorphIntegration.register();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new PossessionSystem());
         PocketDoorNetwork.registerServer();
         proxy.init();
     }

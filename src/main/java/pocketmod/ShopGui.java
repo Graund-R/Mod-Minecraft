@@ -164,6 +164,7 @@ public class ShopGui extends GuiScreen {
         } else if (card != null) {
             AbilityType ability = card.ability;
             ShopStyle.Button purchase=new ShopStyle.Button(BTN_BUYSEL,px,y,buyWidth,20,buyLabel(ability));
+            if(PossessionSystem.parent(ability)!=null&&!AbilityStorage.isUnlocked(player,PossessionSystem.parent(ability))){purchase.enabled=false;purchase.displayString=Tr.format("pocketmod.possession.need_parent");}
             if(TimeBranches.child(ability)&&!AbilityStorage.isUnlocked(player,AbilityType.SLOW)){purchase.enabled=false;purchase.displayString=Tr.format("pocketmod.temporal.need_parent");}
             buttonList.add(purchase);
             if (ability == AbilityType.WAREHOUSE) {

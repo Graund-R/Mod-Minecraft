@@ -29,8 +29,9 @@ public final class MorphDuplicateSmoke {
         @Override public boolean isPlayerSleeping(){return false;}
     }
     @SuppressWarnings("unchecked")
-    static Player player(World w)throws Exception {
-        Player p=(Player)TrialPlacementSmoke.unsafe.allocateInstance(Player.class);p.world=w;p.data=new NBTTagCompound();p.attributes=new AttributeMap();p.capabilities=new PlayerCapabilities();
+    static Player player(World w)throws Exception {return player(w,Player.class);}
+    static <T extends Player> T player(World w,Class<T> type)throws Exception {
+        T p=(T)TrialPlacementSmoke.unsafe.allocateInstance(type);p.world=w;p.data=new NBTTagCompound();p.attributes=new AttributeMap();p.capabilities=new PlayerCapabilities();
         p.attributes.registerAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(20);p.attributes.registerAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(.1);p.attributes.registerAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(1);p.attributes.registerAttribute(SharedMonsterAttributes.ARMOR);p.attributes.registerAttribute(SharedMonsterAttributes.ARMOR_TOUGHNESS);
         EntityDataManager dm=new EntityDataManager(p);BloodthirstSmoke.field(p,Entity.class,"dataManager",dm);
         for(Object[] field:new Object[][]{{EntityLivingBase.class,"HEALTH",20f},{Entity.class,"FLAGS",(byte)0}}){Field f=((Class<?>)field[0]).getDeclaredField((String)field[1]);f.setAccessible(true);dm.register((DataParameter<Object>)f.get(null),field[2]);}

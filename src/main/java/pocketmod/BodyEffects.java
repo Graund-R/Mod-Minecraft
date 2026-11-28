@@ -83,6 +83,7 @@ public class BodyEffects {
         IAttributeInstance attribute = p.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH);
         AttributeModifier old = attribute.getModifier(HEART_ID);
         if (old != null) attribute.removeModifier(old);
+        if(PossessionSystem.active(p))return;
         for (PotionEffect effect : new java.util.ArrayList<PotionEffect>(p.getActivePotionEffects())) {
             Potion potion = effect.getPotion();
             if ((potion == MobEffects.SPEED || potion == MobEffects.STRENGTH

@@ -24,7 +24,7 @@ public class Spector {
         return p.getEntityData().getBoolean(ACTIVE);
     }
 
-    private static EntityDecoy body(EntityPlayer p) {
+    static EntityDecoy body(EntityPlayer p) {
         Entity e = p.world.getEntityByID(p.getEntityData().getInteger(BODY));
         return e instanceof EntityDecoy && !e.isDead ? (EntityDecoy) e : null;
     }
@@ -36,7 +36,7 @@ public class Spector {
     }
 
     public static void start(EntityPlayerMP p) {
-        if (MorphIntegration.isMorphed(p)) return;
+        if (MorphIntegration.isMorphed(p)&&!PossessionSystem.active(p)) return;
         if (isActive(p)) return;
         if (!AbilityStorage.isUnlocked(p, AbilityType.SPECTOR)) {
             p.sendStatusMessage(new TextComponentTranslation("pocketmod.msg.need_shop"), true);
@@ -92,6 +92,11 @@ public class Spector {
         if (isActive(p)) end(p, true);
     }
 
+    /** Successful possession leaves the spirit silently; no arrival burst and no cooldown reset. */
+    static GameType previousGameType(EntityPlayerMP p){GameType type=GameType.getByID(p.getEntityData().getInteger(GM));return type==GameType.SPECTATOR||type==GameType.NOT_SET?GameType.SURVIVAL:type;}
+    static void detachForPossession(EntityPlayerMP p){
+        if(!isActive(p))return;EntityDecoy b=body(p);if(b!=null)b.setDead();NBTTagCompound d=p.getEntityData();GameType prev=GameType.getByID(d.getInteger(GM));d.setBoolean(ACTIVE,false);p.setGameType(prev);p.fallDistance=0;
+    }
     private static void end(EntityPlayerMP p, boolean toBody) {
         NBTTagCompound d = p.getEntityData();
         EntityDecoy b = body(p);

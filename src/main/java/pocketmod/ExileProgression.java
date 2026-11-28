@@ -30,6 +30,7 @@ public final class ExileProgression {
     }
 
     public static boolean available(EntityPlayer p, String id) {
+        if(id.startsWith("possession"))return available(p,"morphism");
         return !inMode(p) || (allowedInExile(id) && ExileMode.state(p).getBoolean("open_" + id));
     }
 
@@ -43,7 +44,7 @@ public final class ExileProgression {
 
     public static List<String> unopened(EntityPlayer p) {
         List<String> choices = new ArrayList<>();
-        for (AbilityType t : AbilityType.values()) if (allowedInExile(t.id) && !available(p, t.id)) choices.add(t.id);
+        for (AbilityType t : AbilityType.values()) if (!PossessionSystem.branch(t) && allowedInExile(t.id) && !available(p, t.id)) choices.add(t.id);
         for (String id : BodyEffects.IDS)
             if (!available(p, "body_" + id)) choices.add("body_" + id);
         return choices;
