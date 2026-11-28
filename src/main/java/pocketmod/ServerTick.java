@@ -28,7 +28,7 @@ public class ServerTick {
         Long prev = lastTick.put(player.getUniqueID(), now);
         long delta = prev == null ? 50L : Math.max(0L, Math.min(100L, now - prev.longValue()));
 
-        // В личном кармане активная форма Metamorph запрещена, даже при внешнем переносе.
+        // В личном кармане активная форма Pocket Mod запрещена, даже при внешнем переносе.
         if (PocketDimensionManager.isPocketDimension(player.dimension)
                 && MorphIntegration.isMorphed(player)) {
             MorphIntegration.demorph(player);

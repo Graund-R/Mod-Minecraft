@@ -7,11 +7,11 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.Name("PocketTemporal")
 @IFMLLoadingPlugin.SortingIndex(1001)
-@IFMLLoadingPlugin.TransformerExclusions({"pocketmod.temporal.TemporalCorePlugin", "pocketmod.temporal.TemporalTransformer", "pocketmod.temporal.MorphCompatibilityTransformer"})
+@IFMLLoadingPlugin.TransformerExclusions({"pocketmod.temporal.TemporalCorePlugin", "pocketmod.temporal.TemporalTransformer", "pocketmod.temporal.NativeMorphTransformer"})
 public final class TemporalCorePlugin implements IFMLLoadingPlugin {
     public static boolean loaded;
     public TemporalCorePlugin() { loaded = true; }
-    public String[] getASMTransformerClass() { return new String[] {"pocketmod.temporal.TemporalTransformer", "pocketmod.temporal.MorphCompatibilityTransformer"}; }
+    public String[] getASMTransformerClass() { return new String[] {"pocketmod.temporal.TemporalTransformer", "pocketmod.temporal.NativeMorphTransformer"}; }
     public String getModContainerClass() { return null; }
     public String getSetupClass() { return null; }
     public void injectData(Map<String, Object> data) {}

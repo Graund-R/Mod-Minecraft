@@ -38,7 +38,8 @@ public enum NetAction {
     TOGGLE_CHEAT_GAMEMODE(34),
     EXILE_DEBUG(35),
     RESURRECTION_READY(36),
-    TEMPORAL(37);
+    TEMPORAL(37),
+    NATIVE_MORPH(38);
 
     public final int id;
     NetAction(int id) { this.id = id; }

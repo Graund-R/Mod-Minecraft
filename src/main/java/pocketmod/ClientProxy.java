@@ -12,6 +12,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override public void init() {
         ClientHandler.register();
+        NativeMorphClient.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new ModConfigEntry());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new DashVisuals());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new TeleportVisuals());

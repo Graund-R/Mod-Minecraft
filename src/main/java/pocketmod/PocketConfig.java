@@ -38,7 +38,7 @@ public class PocketConfig {
     public static float expandRingStep = 0.2f;
     public static String wallBlock = "minecraft:quartz_block";
 
-    // Metamorph и карманные двери
+    // Метаморфизм и карманные двери
     public static boolean morphEnabled = true;
     public static int morphCost = 20;
     public static int doorPairPrice = 1000;
@@ -249,7 +249,7 @@ public class PocketConfig {
         expandRingStep = cfg.getFloat("expandRingStep", "карман", 0.2f, 0f, 100f, "Ring cost growth");
         wallBlock = cfg.getString("wallBlock", "карман", "minecraft:quartz_block", "Блок стен кармана (кварц; измерение всегда яркое)");
 
-        morphEnabled = cfg.getBoolean("morphEnabled", "морфизм", true, "Включить совместимость с Metamorph");
+        morphEnabled = cfg.getBoolean("morphEnabled", "морфизм", true, "Включить собственный метаморфизм Pocket Mod");
         morphCost = cfg.getInt("morphCost", "морфизм", 20, 0, 1000000, "Разовая стоимость каждого превращения в мане");
         doorPairPrice = cfg.getInt("doorPairPrice", "двери", 1000, 0, 1000000, "Цена комплекта из двух дверей");
         goldKeyPrice = cfg.getInt("goldKeyPrice", "двери", 100, 0, 1000000, "Цена постоянного золотого ключа");

@@ -142,7 +142,7 @@ public class Abilities {
                 now ? "pocketmod.msg.invis_on" : "pocketmod.msg.invis_off"), true);
     }
 
-    /** Сбрасывает активные эффекты, которые несовместимы с обликом Metamorph. */
+    /** Сбрасывает активные эффекты, которые несовместимы с обликом Pocket Mod. */
     public static void disableForMorph(EntityPlayerMP player) {
         player.getEntityData().setBoolean(KEY_INVIS, false);
         player.getEntityData().setBoolean(KEY_SLOW, false);

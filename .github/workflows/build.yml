@@ -86,8 +86,6 @@ jobs:
       - name: Build
         working-directory: mdk
         run: ./gradlew build --no-daemon
-      - name: Test optional Metamorph compatibility
-        run: python3 tests/run-compat.py mdk
       - name: Test gameplay regressions without Minecraft
         run: python3 tests/run-gameplay.py mdk
       - name: Test dash presentation without Minecraft

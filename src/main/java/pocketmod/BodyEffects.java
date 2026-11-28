@@ -78,7 +78,7 @@ public class BodyEffects {
         d(p).setBoolean("pocketmod_body_rent_" + IDS[i], now);
     }
 
-    /** Убирает применённые бонусы тела, пока активен облик Metamorph. */
+    /** Убирает применённые бонусы тела, пока активен облик Pocket Mod. */
     public static void suppressForMorph(EntityPlayerMP p) {
         IAttributeInstance attribute = p.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH);
         AttributeModifier old = attribute.getModifier(HEART_ID);

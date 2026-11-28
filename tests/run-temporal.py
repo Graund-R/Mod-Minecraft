@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='temporal-checks-') as target:
     sources = sorted((repo / 'tests/java/pocketmod/temporal').glob('*.java'))
     result = subprocess.run([tool('javac'), '-encoding', 'UTF-8', '-cp', classpath, '-d', target, *map(str,sources)])
     if result.returncode: sys.exit(result.returncode)
-    for name in ['temporal.TemporalHistorySmoke', 'temporal.TemporalTransformerSmoke', 'TemporalResourceSmoke']:
+    for name in ['temporal.TemporalHistorySmoke', 'temporal.TemporalTransformerSmoke', 'TemporalResourceSmoke', 'temporal.NativeMorphBytecodeSmoke']:
         result = subprocess.run([tool('java'), '-Xverify:all', '-cp', target+os.pathsep+classpath,
                         'pocketmod.'+name, str(forge)])
         if result.returncode: sys.exit(result.returncode)

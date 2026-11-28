@@ -26,11 +26,10 @@ public final class PocketDoorClientHandler {
                 if (PocketDoorNetwork.consumeMorphCatalogPending()) {
                     if (state.getBoolean("morphismUnlocked")
                             && state.getBoolean("morphismAvailable")) {
-                        Minecraft.getMinecraft().displayGuiScreen(
-                                new MorphCatalogGui(Minecraft.getMinecraft().player));
+                        NativeMorphClient.open();
                     } else if (Minecraft.getMinecraft().player != null) {
                         String key = state.getBoolean("morphismAvailable")
-                                ? "pocketmod.msg.need_shop" : "pocketmod.msg.morph_need_metamorph";
+                                ? "pocketmod.msg.need_shop" : "pocketmod.msg.morph_disabled";
                         Minecraft.getMinecraft().player.sendStatusMessage(
                                 new net.minecraft.util.text.TextComponentTranslation(key), true);
                     }

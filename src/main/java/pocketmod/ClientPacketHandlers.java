@@ -15,6 +15,7 @@ public final class ClientPacketHandlers {
     private ClientPacketHandlers() {}
 
     public static void register() {
+        NetworkHandler.CHANNEL_INSTANCE.registerMessage(MorphHandler.class,NativeMorphMessage.class,6,Side.CLIENT);
         NetworkHandler.CHANNEL_INSTANCE.registerMessage(TeleportHandler.class,TeleportEffects.Message.class,5,Side.CLIENT);
         NetworkHandler.CHANNEL_INSTANCE.registerMessage(DashHandler.class,DashEffects.Message.class,4,Side.CLIENT);
         NetworkHandler.CHANNEL_INSTANCE.registerMessage(SyncHandler.class,
@@ -23,6 +24,10 @@ public final class ClientPacketHandlers {
                 NetworkHandler.PocketSyncMessage.class, 2, Side.CLIENT);
         NetworkHandler.CHANNEL_INSTANCE.registerMessage(PromptHandler.class,
                 NetworkHandler.PromptMessage.class, 3, Side.CLIENT);
+    }
+
+    public static final class MorphHandler implements IMessageHandler<NativeMorphMessage,IMessage>{
+        public IMessage onMessage(NativeMorphMessage message,MessageContext context){Minecraft.getMinecraft().addScheduledTask(() -> NativeMorphClient.receive(message));return null;}
     }
 
     public static final class TeleportHandler implements IMessageHandler<TeleportEffects.Message,IMessage>{
@@ -55,7 +60,9 @@ public final class ClientPacketHandlers {
             Minecraft.getMinecraft().addScheduledTask(() -> {
                 EntityPlayer player = Minecraft.getMinecraft().player;
                 if (player != null && message.data != null) {
+                    NBTTagCompound morph=NativeMorph.state(player).copy();
                     PlayerData.replace(player, message.data);
+                    PlayerData.root(player).setTag("native_morph",morph);
                     TemporalSystem.clientState(message.data.getCompoundTag("temporal"),player.dimension);
                     JmHook.fire();
                 }
